@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import { mkdirSync, writeFileSync, rmSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
@@ -481,7 +482,7 @@ Você é um Engenheiro de Software Sênior e Arquiteto de Sistemas. Todo desenvo
 );
 
 // ============================================================================
-// ARQUIVOS BASE DE DOCUMENTAÇÃO VIVA
+// ARQUIVOS BASE DE DOCUMENTAÇÃO VIVA & TUTORIAIS (PT + EN)
 // ============================================================================
 writeUtf8(
   "docs/domain/UBIQUITOUS-LANGUAGE.md",
@@ -517,6 +518,8 @@ writeUtf8(
 writeUtf8(
   "docs/TUTORIAL-PROMPTS.md",
   `# Guia de Prompts: Fluxo RDD + DDD + Clean Architecture
+
+*[English Version](TUTORIAL-PROMPTS.en.md)*
 
 Este documento reúne os prompts padronizados para operar todas as **12 skills** do pipeline **RDD (Requirements · Documentation · Development)** combinado com **DDD**, **Clean Architecture** e **Clean Code**.
 
@@ -616,18 +619,124 @@ Coloque os documentos antigos ou escritos pela equipe dentro de \`docs/legacy/\`
 );
 
 writeUtf8(
+  "docs/TUTORIAL-PROMPTS.en.md",
+  `# Prompt Guide: RDD + DDD + Clean Architecture Workflow
+
+*[Versão em Português](TUTORIAL-PROMPTS.md)*
+
+This document provides standardized prompts to operate all **12 skills** in the **RDD (Requirements · Documentation · Development)** pipeline combined with **DDD**, **Clean Architecture**, and **Clean Code**.
+
+> **Golden Rule:** Whenever switching between major phases (e.g., moving from domain modeling to coding) or starting a new User Story, open a **clean session** in the project root to keep the context lean and prevent hallucinations.
+
+---
+
+## 1. Greenfield Project (Starting from Scratch — Full RDD + DDD Flow)
+
+Run this sequence across **separate turns** to ensure no code is written before PO requirements and domain architecture are aligned on disk.
+
+### Step 1A — Phase [R]: Specify Requirements & BDD Criteria (\`rdd-requirements\`)
+> Read \`AGENTS.md\` and apply the \`rdd-requirements\` skill. I want to build the following feature: **[describe the feature in business language]**. Formalize the User Story, business rules, and BDD (Gherkin) scenarios in \`docs/requirements/\`, extract candidate terms for the Ubiquitous Language, and **stop for my review** before moving forward.
+
+### Step 1B — Phase [D1]: Model Domain, SDD & Contracts (\`ddd-design-docs\`)
+*(Send after reviewing and approving the \`US-*.md\` file generated in the previous step)*
+> Requirements approved. Now apply the \`ddd-design-docs\` skill based on the newly created User Story. Update \`docs/domain/UBIQUITOUS-LANGUAGE.md\`, \`docs/domain/CONTEXT-MAP.md\`, define the tactical design/Micro-SDD (Aggregates, Entities, Value Objects, Domain Events, Ports/Repositories), and create an ADR if there is a structural decision. **Stop and ask for my confirmation before coding.**
+
+### Step 1C — Break Down Sprint into Technical Tasks (\`sprint-planner-scrum\`) *(Optional for large User Stories)*
+> Read \`AGENTS.md\` and apply \`sprint-planner-scrum\` to the approved User Stories in \`docs/requirements/\`. Generate the execution plan by DDD layer and the dependency diagram in \`docs/SPRINT-PLAN.md\`.
+
+### Step 1D — Phase [D2]: Implement & Validate (\`ddd-development\`)
+*(Send in a clean session after approving the domain model)*
+> Read \`AGENTS.md\`, \`docs/requirements/US-001-*.md\`, and \`docs/domain/\`. Apply the \`ddd-development\` skill to implement the feature across the \`domain/\`, \`application/\`, \`interfaces/\`, and \`infrastructure/\` layers following Clean Architecture, Clean Code, and the ban on anemic models. Write domain unit tests, run tests/linter in the terminal until exit code \`0\`, and update \`STATUS.md\` and \`docs/requirements/RELEASE-NOTES.md\`.
+
+---
+
+## 2. Brownfield Project Without Documentation (Reverse Engineering)
+
+When a repository already has code in \`src/\`, but \`docs/requirements/\` and \`docs/domain/\` are empty. Run **one stage per turn** so the model reads real files without overflowing context.
+
+### Step 2A — Stage 1: Current Architecture & Bounded Contexts
+> Read \`AGENTS.md\` and apply the \`reverse-engineering-rdd-ddd\` skill. Execute **Stage 1 only**: inspect the real folder structure, dependencies, and entry points of the project, map the Bounded Contexts in \`docs/domain/CONTEXT-MAP.md\`, and record the technical snapshot in \`docs/domain/adr/ADR-001-arquitetura-atual.md\`.
+
+### Step 2B — Stage 2: Ubiquitous Language Extraction
+> Execute **Stage 2 only** of the \`reverse-engineering-rdd-ddd\` skill. Read the real entities, models, enums, and services in the codebase and populate \`docs/domain/UBIQUITOUS-LANGUAGE.md\` with current business terms and notes on mixed technical naming.
+
+### Step 2C — Stage 3: Reconstruct User Stories & BDD for the PO
+> Execute **Stage 3 only** of the \`reverse-engineering-rdd-ddd\` skill. Group existing code flows into reverse User Stories in \`docs/requirements/US-*.md\` with real business rules and Gherkin scenarios, and record the baseline in \`docs/requirements/RELEASE-NOTES.md\`.
+
+### Step 2D — Stage 4: DDD Audit & Diagnosis in \`STATUS.md\`
+> Finish with **Stage 4** of the \`reverse-engineering-rdd-ddd\` skill. Audit the current codebase against Clean Architecture and DDD, logging mapped features, technical debt, and recommended next steps in \`STATUS.md\`.
+
+---
+
+## 3. Meeting Transcript (Create or Update User Stories)
+
+Save the raw transcript in \`docs/meetings/YYYY-MM-DD-topic.md\` and follow this workflow:
+
+### Step 3A — Transcript Triage & US Updates (\`meeting-transcript-rdd\`)
+> Read \`AGENTS.md\` and process the transcript at \`docs/meetings/[file-name.md]\` using \`meeting-transcript-rdd\` and \`rdd-requirements\`. First check if baseline documentation in \`docs/\` exists (if not, run \`reverse-engineering-rdd-ddd\` first). Then cross-reference the transcript against existing \`US-*.md\` files, create new User Stories or update affected ones with a revision history, and **stop for my approval** listing any open business questions.
+
+### Step 3B — Propagate Meeting Changes to the Domain (\`ddd-design-docs\`)
+> Meeting User Stories approved. Apply \`ddd-design-docs\` to update \`UBIQUITOUS-LANGUAGE.md\`, \`CONTEXT-MAP.md\`, and the Aggregates/Contracts affected by the meeting decisions. **Stop and wait for confirmation before changing code.**
+
+### Step 3C — Implement Code Changes (\`ddd-development\`)
+> Approved. Apply \`ddd-development\` to implement the changes defined in the User Stories and domain model, update unit tests to cover the new Gherkin scenarios, validate with build/tests in the terminal until exit code \`0\`, and update \`STATUS.md\` and \`RELEASE-NOTES.md\`.
+
+---
+
+## 4. Human-Written Documentation (Validate & Migrate)
+
+Place legacy or team-written documents inside \`docs/legacy/\`:
+
+### Scenario 4A — Validate Only (Integrity & Writing Quality Audit)
+> Read \`AGENTS.md\` and execute **Mode 1 (Audit) only** of the \`docs-audit-and-migration\` skill on the files in \`docs/legacy/\`. Generate the report at \`docs/requirements/AUDIT-REPORT.md\` highlighting broken links/references, contradictions, ambiguities, technical leakage, and Ubiquitous Language conflicts, listing questions for the author without inventing rules.
+
+### Scenario 4B — Validate & Migrate to RDD + DDD Standard
+> Read \`AGENTS.md\` and apply the \`docs-audit-and-migration\` skill to the files in \`docs/legacy/\`. First generate the audit report in \`docs/requirements/AUDIT-REPORT.md\`; if there are no critical blockers, run **Mode 2 (Transformation)** separating business requirements into \`docs/requirements/US-*.md\` (\`rdd-requirements\`) and technical/architectural concepts into \`docs/domain/\` (\`ddd-design-docs\`), preserving source traceability.
+
+---
+
+## 5. Quality, Testing, Contracts, Refactoring & Security
+
+### Generate Automated Tests from BDD Criteria (\`bdd-test-generator\`)
+> Read \`AGENTS.md\` and apply \`bdd-test-generator\` for \`docs/requirements/US-001-*.md\`. Ensure every Gherkin scenario has a matching automated test with traceability comments, run the test suite until exit code \`0\`, and output the coverage matrix.
+
+### Review Diff / PR Before Commit (\`pr-architecture-reviewer\`)
+> Read \`AGENTS.md\` and apply \`pr-architecture-reviewer\` in read-only mode. Audit the current \`git diff\` against Clean Architecture, DDD, Clean Code, and \`UBIQUITOUS-LANGUAGE.md\`, issuing a review report with \`file:line\` references without modifying any files.
+
+### Safely Refactor Technical Debt (\`safe-refactoring-ddd\`)
+> Read \`AGENTS.md\` and apply \`safe-refactoring-ddd\` to module **[legacy module path]**. First write characterization tests covering current behavior, extract Value Objects, Entities, and Repositories into DDD layers step-by-step while running tests at each step, and update \`STATUS.md\`.
+
+### Sync API Contracts (\`api-contract-sync\`)
+> Read \`AGENTS.md\` and apply \`api-contract-sync\`. Inspect real controllers, routes, and DTOs in \`src/\`, update \`docs/domain/API-CONTRACTS.md\` with payload and error examples, and highlight any breaking changes.
+
+### OWASP Security Audit (\`security-owasp-audit\`)
+> Read \`AGENTS.md\` and apply \`security-owasp-audit\` on \`src/\`. Check for exposed secrets, input validation on DTOs, access control in Use Cases, and injection vulnerabilities, listing findings by severity with \`file:line\` references.
+
+---
+
+## 6. Daily Resumption & Bug Fixes
+
+### Resume Work After Closing Terminal or Context Compaction
+> Read \`AGENTS.md\`, \`STATUS.md\`, and \`docs/domain/UBIQUITOUS-LANGUAGE.md\`. Summarize what is already completed and validated on disk and execute the next pending step.
+
+### Bug Fix Following the RDD + DDD Loop
+> Read \`AGENTS.md\`. The following bug occurred: **[describe the incorrect behavior]**. First update or add the regression Gherkin scenario in the corresponding User Story under \`docs/requirements/\` (\`rdd-requirements\`), check whether any domain invariant needs strengthening (\`ddd-design-docs\`), and only then fix the code and write a unit test that reproduces and verifies the fix (\`ddd-development\`).
+`
+);
+
+writeUtf8(
   "STATUS.md",
   `# Status do Projeto
 
 ## Concluído e Validado
-- Bootstrap completo da estrutura RDD + DDD (12 skills em \`.pi/skills/\`, \`docs/legacy/\`, \`docs/meetings/\`, \`docs/requirements/\`, \`docs/domain/\`, \`docs/TUTORIAL-PROMPTS.md\`, \`AGENTS.md\`).
+- Bootstrap completo da estrutura RDD + DDD (12 skills em \`.pi/skills/\`, \`docs/legacy/\`, \`docs/meetings/\`, \`docs/requirements/\`, \`docs/domain/\`, \`docs/TUTORIAL-PROMPTS.md\`, \`docs/TUTORIAL-PROMPTS.en.md\`, \`AGENTS.md\`).
 
 ## Em Andamento
 - Nenhuma User Story ativa.
 
 ## Próximos Passos
-- Consultar \`docs/TUTORIAL-PROMPTS.md\` para escolher o fluxo inicial (projeto novo, legado, transcrição de reunião ou documentação humana).
+- Consultar \`docs/TUTORIAL-PROMPTS.md\` (ou \`docs/TUTORIAL-PROMPTS.en.md\`) para escolher o fluxo inicial (projeto novo, legado, transcrição de reunião ou documentação humana).
 `
 );
 
-console.log("[OK] Estrutura completa com 12 skills, AGENTS.md e docs/TUTORIAL-PROMPTS.md criada em UTF-8 puro.");
+console.log("[OK] Estrutura completa com 12 skills, AGENTS.md, TUTORIAL-PROMPTS.md e TUTORIAL-PROMPTS.en.md criada em UTF-8 puro.");
