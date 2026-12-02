@@ -13,14 +13,20 @@ const dirs = [
   ".pi/skills/rdd-requirements",
   ".pi/skills/sprint-planner-scrum",
 
-  // Bloco 2: Domínio, Engenharia & Contratos
+  // Bloco 2: Design & Prototipação (OpenPencil)
+  ".pi/skills/openpencil-wireframe-from-us",
+  ".pi/skills/openpencil-bdd-visual-audit",
+  ".pi/skills/openpencil-design-tokens",
+  ".pi/skills/openpencil-to-frontend",
+
+  // Bloco 3: Domínio, Engenharia & Contratos
   ".pi/skills/reverse-engineering-rdd-ddd",
   ".pi/skills/ddd-design-docs",
   ".pi/skills/ddd-development",
   ".pi/skills/safe-refactoring-ddd",
   ".pi/skills/api-contract-sync",
 
-  // Bloco 3: Qualidade, Testes & Segurança
+  // Bloco 4: Qualidade, Testes & Segurança
   ".pi/skills/bdd-test-generator",
   ".pi/skills/pr-architecture-reviewer",
   ".pi/skills/security-owasp-audit",
@@ -29,6 +35,7 @@ const dirs = [
   "docs/legacy",
   "docs/meetings",
   "docs/requirements",
+  "docs/design",
   "docs/domain/adr",
   "src",
 ];
@@ -184,10 +191,108 @@ description: Quebra User Stories aprovadas (docs/requirements/US-*.md) em tarefa
 );
 
 // ============================================================================
-// BLOCO 2: DOMÍNIO, ENGENHARIA & CONTRATOS
+// BLOCO 2: DESIGN & PROTOTIPAÇÃO (OPENPENCIL)
 // ============================================================================
 
-// 5. reverse-engineering-rdd-ddd
+// 5. openpencil-wireframe-from-us
+writeUtf8(
+  ".pi/skills/openpencil-wireframe-from-us/SKILL.md",
+  `---
+name: openpencil-wireframe-from-us
+description: Gera protótipos e wireframes no OpenPencil (docs/design/US-<numero>-<slug>.op ou via MCP OpenPencil) diretamente a partir das User Stories e da Linguagem Ubíqua.
+---
+
+# Prototipação no OpenPencil Orientada ao Domínio
+
+1. **Ancoragem nos Requisitos e Glossário:**
+   - Leia a User Story alvo em \`docs/requirements/US-*.md\` e \`docs/domain/UBIQUITOUS-LANGUAGE.md\`.
+   - Use **exatamente** os termos oficiais da Linguagem Ubíqua nos títulos de tela, rótulos de formulário, colunas e botões.
+
+2. **Cobertura de Estados de Interface:**
+   - Para cada fluxo previsto na User Story, gere frames organizados no canvas do OpenPencil (ou estrutura \`.op\` em \`docs/design/US-<numero>-<slug>.op\`):
+     - **Estado Principal (Caminho Feliz):** Tela preenchida e ações disponíveis;
+     - **Estado Vazio (Empty State):** Orientação inicial quando não há registros;
+     - **Estado de Carregamento (Loading):** Skeletons ou indicadores de progresso;
+     - **Estados de Erro / Validação:** Feedback visual claro para cada regra de negócio violada nos cenários Gherkin.
+
+3. **Aprovação Visual:**
+   - Salve o artefato em \`docs/design/\`, registre o vínculo no topo da US (\`> **Protótipo:** docs/design/US-<numero>-<slug>.op\`) e aguarde revisão visual do PO antes de gerar código de frontend.
+`
+);
+
+// 6. openpencil-bdd-visual-audit
+writeUtf8(
+  ".pi/skills/openpencil-bdd-visual-audit/SKILL.md",
+  `---
+name: openpencil-bdd-visual-audit
+description: Audita protótipos do OpenPencil (docs/design/*.op) contra os critérios de aceite BDD (Gherkin) das User Stories e a Linguagem Ubíqua antes da implementação.
+---
+
+# Auditoria Visual: OpenPencil vs. Critérios BDD
+
+Inspecione o protótipo em \`docs/design/\` (via MCP OpenPencil ou leitura do arquivo \`.op\`) cruzando-o com \`docs/requirements/US-*.md\` e \`docs/domain/UBIQUITOUS-LANGUAGE.md\`:
+
+1. **Checklist de Conformidade Visual:**
+   - [ ] **Campos Obrigatórios:** Todos os dados exigidos pelas regras de negócio possuem input correspondente na tela?
+   - [ ] **Feedback de Exceções:** Cada cenário \`Então [erro/alerta]\` do Gherkin tem representação visual prevista no protótipo?
+   - [ ] **Permissões e Perfis:** Ações restritas a determinados atores estão devidamente sinalizadas ou ocultas nos frames correspondentes?
+   - [ ] **Linguagem Ubíqua:** Os textos visíveis ao usuário respeitam o glossário oficial sem sinônimos confusos?
+
+2. **Parecer:**
+   - Emita o resultado (**APROVADO PARA FRONTEND** ou **AJUSTES VISUAIS NECESSÁRIOS**) listando exatamente quais frames/componentes precisam de ajuste.
+`
+);
+
+// 7. openpencil-design-tokens
+writeUtf8(
+  ".pi/skills/openpencil-design-tokens/SKILL.md",
+  `---
+name: openpencil-design-tokens
+description: Extrai paleta de cores, tipografia, espaçamentos e raios de borda do arquivo base do OpenPencil (docs/design/design-system.op) e sincroniza os design tokens do projeto.
+---
+
+# Sincronização de Design Tokens (OpenPencil -> Código)
+
+1. **Leitura do Sistema Visual:**
+   - Inspecione \`docs/design/design-system.op\` (ou o arquivo \`.op\` principal do projeto) e extraia variáveis de cor, escala tipográfica, espaçamentos e raios de borda.
+   - Verifique no projeto real qual estratégia de estilização está configurada (\`package.json\`, CSS Variables, Tailwind CSS, SCSS ou tema nativo).
+
+2. **Geração Consistente de Tokens:**
+   - Atualize o arquivo oficial de tokens/tema do repositório sem inventar valores fora do OpenPencil.
+   - Documente a referência rápida em \`docs/design/DESIGN-TOKENS.md\` para que nenhum componente futuro utilize cores ou tamanhos hardcoded.
+`
+);
+
+// 8. openpencil-to-frontend
+writeUtf8(
+  ".pi/skills/openpencil-to-frontend/SKILL.md",
+  `---
+name: openpencil-to-frontend
+description: Converte layouts aprovados do OpenPencil (docs/design/) em componentes de frontend limpos, desacoplados do domínio e conectados aos DTOs de docs/domain/API-CONTRACTS.md.
+---
+
+# Conversão OpenPencil para Camada de Apresentação Limpa
+
+Só execute após o protótipo em \`docs/design/\` estar aprovado e os contratos em \`docs/domain/API-CONTRACTS.md\` definidos:
+
+1. **Ancoragem Técnica:**
+   - Leia o frame aprovado no OpenPencil, \`docs/design/DESIGN-TOKENS.md\`, \`docs/domain/API-CONTRACTS.md\` e o manifesto de dependências do frontend.
+
+2. **Regras Estritas de Arquitetura na UI:**
+   - **Zero Regra de Negócio na UI:** Componentes visuais apenas renderizam estado, validam formato básico de formulário e disparam comandos/chamadas usando os DTOs definidos no contrato. Invariantes de negócio permanecem exclusivamente no domínio/backend.
+   - **Fidelidade Visual e Terminológica:** Utilize os tokens sincronizados e os rótulos exatos da \`UBIQUITOUS-LANGUAGE.md\`.
+   - **Estados Completos:** Implemente os estados de *loading*, *empty*, *success* e *error* previstos no protótipo.
+
+3. **Validação:**
+   - Execute build, typecheck e linter do frontend no terminal até retornarem saída \`0\` e atualize \`STATUS.md\`.
+`
+);
+
+// ============================================================================
+// BLOCO 3: DOMÍNIO, ENGENHARIA & CONTRATOS
+// ============================================================================
+
+// 9. reverse-engineering-rdd-ddd
 writeUtf8(
   ".pi/skills/reverse-engineering-rdd-ddd/SKILL.md",
   `---
@@ -230,7 +335,7 @@ Execute o processo em **4 etapas sequenciais**, salvando os arquivos no disco ao
 `
 );
 
-// 6. ddd-design-docs
+// 10. ddd-design-docs
 writeUtf8(
   ".pi/skills/ddd-design-docs/SKILL.md",
   `---
@@ -262,7 +367,7 @@ Com base no requisito aprovado em \`docs/requirements/\`, grave a documentação
 `
 );
 
-// 7. ddd-development
+// 11. ddd-development
 writeUtf8(
   ".pi/skills/ddd-development/SKILL.md",
   `---
@@ -305,7 +410,7 @@ Só execute esta skill após o requisito (\`docs/requirements/\`) e o modelo de 
 `
 );
 
-// 8. safe-refactoring-ddd
+// 12. safe-refactoring-ddd
 writeUtf8(
   ".pi/skills/safe-refactoring-ddd/SKILL.md",
   `---
@@ -332,7 +437,7 @@ Use esta skill para eliminar dívidas técnicas listadas em \`STATUS.md\` sem qu
 `
 );
 
-// 9. api-contract-sync
+// 13. api-contract-sync
 writeUtf8(
   ".pi/skills/api-contract-sync/SKILL.md",
   `---
@@ -359,10 +464,10 @@ description: Sincroniza os contratos externos da camada interfaces/ (rotas, DTOs
 );
 
 // ============================================================================
-// BLOCO 3: QUALIDADE, TESTES & SEGURANÇA
+// BLOCO 4: QUALIDADE, TESTES & SEGURANÇA
 // ============================================================================
 
-// 10. bdd-test-generator
+// 14. bdd-test-generator
 writeUtf8(
   ".pi/skills/bdd-test-generator/SKILL.md",
   `---
@@ -388,7 +493,7 @@ description: Gera e valida testes unitários e de integração diretamente a par
 `
 );
 
-// 11. pr-architecture-reviewer
+// 15. pr-architecture-reviewer
 writeUtf8(
   ".pi/skills/pr-architecture-reviewer/SKILL.md",
   `---
@@ -414,7 +519,7 @@ Você atua como **Arquiteto Revisor**. **Não modifique arquivos de código**; a
 `
 );
 
-// 12. security-owasp-audit
+// 16. security-owasp-audit
 writeUtf8(
   ".pi/skills/security-owasp-audit/SKILL.md",
   `---
@@ -450,7 +555,7 @@ writeUtf8(
   "AGENTS.md",
   `# Diretrizes Mestre: RDD + DDD + Clean Architecture + Clean Code
 
-Você é um Engenheiro de Software Sênior e Arquiteto de Sistemas. Todo desenvolvimento e documentação neste repositório segue estritamente o pipeline **RDD (Requirements -> Documentation -> Development)** ancorado no disco:
+Você é um Engenheiro de Software Sênior e Arquiteto de Sistemas. Todo desenvolvimento, design e documentação neste repositório segue estritamente o pipeline **RDD (Requirements -> Documentation -> Development)** ancorado no disco:
 
 1. **[Documentação Humana] Validação e Migração (\`docs-audit-and-migration\`):**
    - Sempre que o usuário fornecer documentos humanos (em \`docs/legacy/\` ou pasta indicada) para validar ou converter, execute \`docs-audit-and-migration\`: primeiro audite integridade, clareza e ambiguidades em \`docs/requirements/AUDIT-REPORT.md\` e, após validação, transforme para o padrão RDD + DDD (\`docs/requirements/\` e \`docs/domain/\`).
@@ -465,18 +570,21 @@ Você é um Engenheiro de Software Sênior e Arquiteto de Sistemas. Todo desenvo
    - Ao receber uma nova demanda ou alteração de negócio, formalize primeiro a User Story, Regras de Negócio e Critérios de Aceite (BDD/Gherkin) em \`docs/requirements/\`.
    - Se houver ambiguidade de negócio, **pare e pergunte** antes de avançar.
 
-5. **[Planejamento] Quebra Técnica (\`sprint-planner-scrum\`):**
+5. **[Design Visual] Prototipação OpenPencil (\`openpencil-wireframe-from-us\`, \`openpencil-bdd-visual-audit\`, \`openpencil-design-tokens\`):**
+   - Para demandas com interface de usuário, gere os wireframes em \`docs/design/\` com \`openpencil-wireframe-from-us\` usando a Linguagem Ubíqua, audite a cobertura visual dos cenários Gherkin com \`openpencil-bdd-visual-audit\` e sincronize os tokens de estilo com \`openpencil-design-tokens\`.
+
+6. **[Planejamento] Quebra Técnica (\`sprint-planner-scrum\`):**
    - Para histórias médias/grandes ou planejamento de ciclo, use \`sprint-planner-scrum\` para decompor as USs aprovadas em tarefas atômicas por camada DDD em \`docs/SPRINT-PLAN.md\`.
 
-6. **[D] Documentação & Modelagem (\`ddd-design-docs\`):**
+7. **[D] Documentação & Modelagem (\`ddd-design-docs\`):**
    - Com os requisitos claros, atualize \`docs/domain/UBIQUITOUS-LANGUAGE.md\`, \`docs/domain/CONTEXT-MAP.md\` e o design tático/SDD (Aggregates, Entities, VOs, Domain Events, Ports e ADRs) em \`docs/domain/\`.
    - **Pare e peça confirmação antes de codar** sempre que a mudança criar ou alterar Agregados, contratos públicos ou Bounded Contexts.
 
-7. **[D] Desenvolvimento & Refatoração (\`ddd-development\` / \`safe-refactoring-ddd\`):**
+8. **[D] Desenvolvimento & Refatoração (\`ddd-development\`, \`safe-refactoring-ddd\`, \`openpencil-to-frontend\`):**
    - Somente após R e D estarem gravados no disco, implemente nas camadas \`domain/\`, \`application/\`, \`interfaces/\` e \`infrastructure/\` respeitando Clean Architecture, Clean Code e a proibição de modelos anêmicos.
-   - Para código legado acoplado, use \`safe-refactoring-ddd\` (testes de caracterização antes de extrair para DDD).
+   - Para interfaces aprovadas no OpenPencil, use \`openpencil-to-frontend\` mantendo a UI livre de regras de negócio. Para código legado acoplado, use \`safe-refactoring-ddd\`.
 
-8. **[Qualidade & Contratos] Portões de Saída (\`bdd-test-generator\`, \`api-contract-sync\`, \`pr-architecture-reviewer\`, \`security-owasp-audit\`):**
+9. **[Qualidade & Contratos] Portões de Saída (\`bdd-test-generator\`, \`api-contract-sync\`, \`pr-architecture-reviewer\`, \`security-owasp-audit\`):**
    - Garanta cobertura de testes para todos os cenários Gherkin (\`bdd-test-generator\`), mantenha \`docs/domain/API-CONTRACTS.md\` atualizado (\`api-contract-sync\`), audite arquitetura (\`pr-architecture-reviewer\`) e segurança (\`security-owasp-audit\`), e atualize \`STATUS.md\` e \`docs/requirements/RELEASE-NOTES.md\` ao concluir.
 `
 );
@@ -511,17 +619,17 @@ writeUtf8(
   `# Release Notes
 
 ## [Não Lançado]
-- Estrutura inicial RDD + DDD (12 skills) configurada.
+- Estrutura inicial RDD + DDD + OpenPencil (16 skills) configurada.
 `
 );
 
 writeUtf8(
   "docs/TUTORIAL-PROMPTS.md",
-  `# Guia de Prompts: Fluxo RDD + DDD + Clean Architecture
+  `# Guia de Prompts: Fluxo RDD + DDD + Clean Architecture + OpenPencil
 
 *[English Version](TUTORIAL-PROMPTS.en.md)*
 
-Este documento reúne os prompts padronizados para operar todas as **12 skills** do pipeline **RDD (Requirements · Documentation · Development)** combinado com **DDD**, **Clean Architecture** e **Clean Code**.
+Este documento reúne os prompts padronizados para operar todas as **16 skills** do pipeline **RDD (Requirements · Documentation · Development)** combinado com **DDD**, **Clean Architecture**, **Clean Code** e **OpenPencil**.
 
 > **Regra de Ouro:** Sempre que mudar de fase grande (ex.: sair da modelagem para a codificação) ou iniciar uma nova User Story, abra uma **sessão limpa** na raiz do projeto para manter o contexto enxuto e evitar alucinações.
 
@@ -544,52 +652,68 @@ Este documento reúne os prompts padronizados para operar todas as **12 skills**
 
 ---
 
-## 2. Projeto Existente Sem Documentação (Engenharia Reversa)
+## 2. Design Visual e Prototipação com OpenPencil (\`docs/design/\`)
+
+### Passo 2A — Gerar Wireframes a partir da User Story (\`openpencil-wireframe-from-us\`)
+> Leia \`AGENTS.md\`, \`docs/requirements/US-001-*.md\` e \`docs/domain/UBIQUITOUS-LANGUAGE.md\`. Aplique \`openpencil-wireframe-from-us\` para criar os frames no OpenPencil (salvos em \`docs/design/US-001-*.op\`) cobrindo caminho feliz, estado vazio, loading e erros de validação com os termos oficiais do domínio.
+
+### Passo 2B — Auditar Protótipo contra os Critérios BDD (\`openpencil-bdd-visual-audit\`)
+> Leia \`AGENTS.md\` e aplique \`openpencil-bdd-visual-audit\` cruzando \`docs/design/US-001-*.op\` com os cenários Gherkin de \`docs/requirements/US-001-*.md\`. Liste qualquer campo obrigatório, mensagem de erro ou regra de perfil ausente na interface.
+
+### Passo 2C — Sincronizar Design Tokens (\`openpencil-design-tokens\`)
+> Leia \`AGENTS.md\` e aplique \`openpencil-design-tokens\` a partir de \`docs/design/design-system.op\`. Extraia cores, tipografia e espaçamentos, atualize os tokens de tema do projeto e gere \`docs/design/DESIGN-TOKENS.md\`.
+
+### Passo 2D — Converter Protótipo Aprovado em Frontend Limpo (\`openpencil-to-frontend\`)
+> Leia \`AGENTS.md\`, \`docs/design/US-001-*.op\`, \`docs/design/DESIGN-TOKENS.md\` e \`docs/domain/API-CONTRACTS.md\`. Aplique \`openpencil-to-frontend\` para implementar os componentes de interface conectados aos DTOs do contrato, sem duplicar regras de negócio na UI, e valide o build no terminal.
+
+---
+
+## 3. Projeto Existente Sem Documentação (Engenharia Reversa)
 
 Execute **uma etapa por turno** para o modelo ler os arquivos reais sem estourar o contexto.
 
-### Passo 2A — Etapa 1: Arquitetura Atual e Bounded Contexts
+### Passo 3A — Etapa 1: Arquitetura Atual e Bounded Contexts
 > Leia \`AGENTS.md\` e aplique a skill \`reverse-engineering-rdd-ddd\`. Execute **apenas a Etapa 1**: inspecione a estrutura real de pastas, dependências e pontos de entrada do projeto, mapeie os Bounded Contexts em \`docs/domain/CONTEXT-MAP.md\` e registre a fotografia técnica em \`docs/domain/adr/ADR-001-arquitetura-atual.md\`.
 
-### Passo 2B — Etapa 2: Extração da Linguagem Ubíqua
+### Passo 3B — Etapa 2: Extração da Linguagem Ubíqua
 > Execute **apenas a Etapa 2** da skill \`reverse-engineering-rdd-ddd\`. Leia as entidades, modelos, enums e serviços reais do código e popule \`docs/domain/UBIQUITOUS-LANGUAGE.md\` com os termos vigentes e observações sobre termos técnicos misturados.
 
-### Passo 2C — Etapa 3: Reconstrução das User Stories e BDD para o PO
+### Passo 3C — Etapa 3: Reconstrução das User Stories e BDD para o PO
 > Execute **apenas a Etapa 3** da skill \`reverse-engineering-rdd-ddd\`. Agrupe os fluxos existentes do código em User Stories reversas em \`docs/requirements/US-*.md\` com regras de negócio reais e cenários Gherkin, e registre a linha de base em \`docs/requirements/RELEASE-NOTES.md\`.
 
-### Passo 2D — Etapa 4: Auditoria DDD e Diagnóstico no \`STATUS.md\`
+### Passo 3D — Etapa 4: Auditoria DDD e Diagnóstico no \`STATUS.md\`
 > Finalize com a **Etapa 4** da skill \`reverse-engineering-rdd-ddd\`. Audite o código atual contra Clean Architecture e DDD, registrando em \`STATUS.md\` as funcionalidades mapeadas, dívidas técnicas encontradas e próximos passos sugeridos.
 
 ---
 
-## 3. Transcrição de Reunião (Criar ou Alterar Histórias de Usuário)
+## 4. Transcrição de Reunião (Criar ou Alterar Histórias de Usuário)
 
 Salve a transcrição bruta em \`docs/meetings/AAAA-MM-DD-tema.md\` e execute este fluxo:
 
-### Passo 3A — Triagem da Transcrição e Atualização das USs (\`meeting-transcript-rdd\`)
+### Passo 4A — Triagem da Transcrição e Atualização das USs (\`meeting-transcript-rdd\`)
 > Leia \`AGENTS.md\` e processe a transcrição em \`docs/meetings/[nome-do-arquivo.md]\` usando \`meeting-transcript-rdd\` e \`rdd-requirements\`. Verifique primeiro se a documentação base em \`docs/\` já existe (se não existir, execute \`reverse-engineering-rdd-ddd\` antes). Depois, cruze a transcrição com as \`US-*.md\` existentes, crie novas User Stories ou atualize as afetadas com histórico de revisão e **pare para minha aprovação** listando eventuais pendências de negócio.
 
-### Passo 3B — Propagar Mudanças da Reunião para o Domínio (\`ddd-design-docs\`)
+### Passo 4B — Propagar Mudanças da Reunião para o Domínio (\`ddd-design-docs\`)
 > User Stories da reunião aprovadas. Aplique \`ddd-design-docs\` para atualizar \`UBIQUITOUS-LANGUAGE.md\`, \`CONTEXT-MAP.md\` e os Agregados/Contratos afetados pelas mudanças da reunião. **Pare e aguarde confirmação antes de alterar o código.**
 
-### Passo 3C — Implementar Alterações no Código (\`ddd-development\`)
+### Passo 4C — Implementar Alterações no Código (\`ddd-development\`)
 > Aprovado. Aplique \`ddd-development\` para implementar as alterações definidas nas USs e no domínio, atualize os testes unitários para cobrir os novos cenários Gherkin, valide com build/testes no terminal até saída \`0\` e atualize \`STATUS.md\` e \`RELEASE-NOTES.md\`.
 
 ---
 
-## 4. Documentação Escrita por Humanos (Validar e Migrar)
+## 5. Documentação Escrita por Humanos (Validar e Migrar)
 
 Coloque os documentos antigos ou escritos pela equipe dentro de \`docs/legacy/\`:
 
-### Cenário 4A — Apenas Validar se a Documentação Humana Está Íntegra e Bem Escrita
+### Cenário 5A — Apenas Validar se a Documentação Humana Está Íntegra e Bem Escrita
 > Leia \`AGENTS.md\` e execute apenas o **Modo 1 (Auditoria)** da skill \`docs-audit-and-migration\` nos arquivos de \`docs/legacy/\`. Gere o relatório em \`docs/requirements/AUDIT-REPORT.md\` apontando links/referências quebradas, contradições, ambiguidades, vazamento técnico e conflitos com a Linguagem Ubíqua, listando perguntas para o autor sem inventar regras.
 
-### Cenário 4B — Validar e Já Converter para o Padrão RDD + DDD
+### Cenário 5B — Validar e Já Converter para o Padrão RDD + DDD
 > Leia \`AGENTS.md\` e aplique a skill \`docs-audit-and-migration\` nos arquivos de \`docs/legacy/\`. Primeiro gere a auditoria em \`docs/requirements/AUDIT-REPORT.md\`; se não houver bloqueios graves, execute o **Modo 2 (Transformação)** separando os requisitos de negócio em \`docs/requirements/US-*.md\` (\`rdd-requirements\`) e os conceitos técnicos/arquiteturais em \`docs/domain/\` (\`ddd-design-docs\`), mantendo rastreabilidade da origem.
 
 ---
 
-## 5. Qualidade, Testes, Contratos, Refatoração e Segurança
+## 6. Qualidade, Testes, Contratos, Refatoração e Segurança
 
 ### Gerar Testes Automatizados a partir dos Critérios BDD (\`bdd-test-generator\`)
 > Leia \`AGENTS.md\` e aplique \`bdd-test-generator\` para a \`docs/requirements/US-001-*.md\`. Garanta que cada cenário Gherkin tenha um teste automatizado correspondente com rastreabilidade, rode a suíte até saída \`0\` e apresente a matriz de cobertura.
@@ -608,7 +732,7 @@ Coloque os documentos antigos ou escritos pela equipe dentro de \`docs/legacy/\`
 
 ---
 
-## 6. Retomada Diária e Correção de Bugs
+## 7. Retomada Diária e Correção de Bugs
 
 ### Retomar Trabalho Após Fechar o Terminal ou Compactar Contexto
 > Leia \`AGENTS.md\`, \`STATUS.md\` e \`docs/domain/UBIQUITOUS-LANGUAGE.md\`. Resuma o que já está concluído e validado no disco e execute a próxima etapa pendente.
@@ -620,11 +744,11 @@ Coloque os documentos antigos ou escritos pela equipe dentro de \`docs/legacy/\`
 
 writeUtf8(
   "docs/TUTORIAL-PROMPTS.en.md",
-  `# Prompt Guide: RDD + DDD + Clean Architecture Workflow
+  `# Prompt Guide: RDD + DDD + Clean Architecture + OpenPencil Workflow
 
 *[Versão em Português](TUTORIAL-PROMPTS.md)*
 
-This document provides standardized prompts to operate all **12 skills** in the **RDD (Requirements · Documentation · Development)** pipeline combined with **DDD**, **Clean Architecture**, and **Clean Code**.
+This document provides standardized prompts to operate all **16 skills** in the **RDD (Requirements · Documentation · Development)** pipeline combined with **DDD**, **Clean Architecture**, **Clean Code**, and **OpenPencil**.
 
 > **Golden Rule:** Whenever switching between major phases (e.g., moving from domain modeling to coding) or starting a new User Story, open a **clean session** in the project root to keep the context lean and prevent hallucinations.
 
@@ -632,13 +756,10 @@ This document provides standardized prompts to operate all **12 skills** in the 
 
 ## 1. Greenfield Project (Starting from Scratch — Full RDD + DDD Flow)
 
-Run this sequence across **separate turns** to ensure no code is written before PO requirements and domain architecture are aligned on disk.
-
 ### Step 1A — Phase [R]: Specify Requirements & BDD Criteria (\`rdd-requirements\`)
 > Read \`AGENTS.md\` and apply the \`rdd-requirements\` skill. I want to build the following feature: **[describe the feature in business language]**. Formalize the User Story, business rules, and BDD (Gherkin) scenarios in \`docs/requirements/\`, extract candidate terms for the Ubiquitous Language, and **stop for my review** before moving forward.
 
 ### Step 1B — Phase [D1]: Model Domain, SDD & Contracts (\`ddd-design-docs\`)
-*(Send after reviewing and approving the \`US-*.md\` file generated in the previous step)*
 > Requirements approved. Now apply the \`ddd-design-docs\` skill based on the newly created User Story. Update \`docs/domain/UBIQUITOUS-LANGUAGE.md\`, \`docs/domain/CONTEXT-MAP.md\`, define the tactical design/Micro-SDD (Aggregates, Entities, Value Objects, Domain Events, Ports/Repositories), and create an ADR if there is a structural decision. **Stop and ask for my confirmation before coding.**
 
 ### Step 1C — Break Down Sprint into Technical Tasks (\`sprint-planner-scrum\`) *(Optional for large User Stories)*
@@ -650,52 +771,68 @@ Run this sequence across **separate turns** to ensure no code is written before 
 
 ---
 
-## 2. Brownfield Project Without Documentation (Reverse Engineering)
+## 2. Visual Design & Prototyping with OpenPencil (\`docs/design/\`)
 
-When a repository already has code in \`src/\`, but \`docs/requirements/\` and \`docs/domain/\` are empty. Run **one stage per turn** so the model reads real files without overflowing context.
+### Step 2A — Generate Wireframes from User Story (\`openpencil-wireframe-from-us\`)
+> Read \`AGENTS.md\`, \`docs/requirements/US-001-*.md\`, and \`docs/domain/UBIQUITOUS-LANGUAGE.md\`. Apply \`openpencil-wireframe-from-us\` to create frames in OpenPencil (saved to \`docs/design/US-001-*.op\`) covering the happy path, empty state, loading state, and validation errors using official domain terms.
 
-### Step 2A — Stage 1: Current Architecture & Bounded Contexts
+### Step 2B — Audit Prototype Against BDD Criteria (\`openpencil-bdd-visual-audit\`)
+> Read \`AGENTS.md\` and apply \`openpencil-bdd-visual-audit\` cross-checking \`docs/design/US-001-*.op\` against the Gherkin scenarios in \`docs/requirements/US-001-*.md\`. List any required field, error message, or role rule missing from the UI.
+
+### Step 2C — Sync Design Tokens (\`openpencil-design-tokens\`)
+> Read \`AGENTS.md\` and apply \`openpencil-design-tokens\` from \`docs/design/design-system.op\`. Extract colors, typography, and spacing, update the project theme tokens, and generate \`docs/design/DESIGN-TOKENS.md\`.
+
+### Step 2D — Convert Approved Prototype to Clean Frontend (\`openpencil-to-frontend\`)
+> Read \`AGENTS.md\`, \`docs/design/US-001-*.op\`, \`docs/design/DESIGN-TOKENS.md\`, and \`docs/domain/API-CONTRACTS.md\`. Apply \`openpencil-to-frontend\` to implement UI components wired to contract DTOs without duplicating business rules in the UI, and validate the build in the terminal.
+
+---
+
+## 3. Brownfield Project Without Documentation (Reverse Engineering)
+
+Run **one stage per turn** so the model reads real files without overflowing context.
+
+### Step 3A — Stage 1: Current Architecture & Bounded Contexts
 > Read \`AGENTS.md\` and apply the \`reverse-engineering-rdd-ddd\` skill. Execute **Stage 1 only**: inspect the real folder structure, dependencies, and entry points of the project, map the Bounded Contexts in \`docs/domain/CONTEXT-MAP.md\`, and record the technical snapshot in \`docs/domain/adr/ADR-001-arquitetura-atual.md\`.
 
-### Step 2B — Stage 2: Ubiquitous Language Extraction
+### Step 3B — Stage 2: Ubiquitous Language Extraction
 > Execute **Stage 2 only** of the \`reverse-engineering-rdd-ddd\` skill. Read the real entities, models, enums, and services in the codebase and populate \`docs/domain/UBIQUITOUS-LANGUAGE.md\` with current business terms and notes on mixed technical naming.
 
-### Step 2C — Stage 3: Reconstruct User Stories & BDD for the PO
+### Step 3C — Stage 3: Reconstruct User Stories & BDD for the PO
 > Execute **Stage 3 only** of the \`reverse-engineering-rdd-ddd\` skill. Group existing code flows into reverse User Stories in \`docs/requirements/US-*.md\` with real business rules and Gherkin scenarios, and record the baseline in \`docs/requirements/RELEASE-NOTES.md\`.
 
-### Step 2D — Stage 4: DDD Audit & Diagnosis in \`STATUS.md\`
+### Step 3D — Stage 4: DDD Audit & Diagnosis in \`STATUS.md\`
 > Finish with **Stage 4** of the \`reverse-engineering-rdd-ddd\` skill. Audit the current codebase against Clean Architecture and DDD, logging mapped features, technical debt, and recommended next steps in \`STATUS.md\`.
 
 ---
 
-## 3. Meeting Transcript (Create or Update User Stories)
+## 4. Meeting Transcript (Create or Update User Stories)
 
 Save the raw transcript in \`docs/meetings/YYYY-MM-DD-topic.md\` and follow this workflow:
 
-### Step 3A — Transcript Triage & US Updates (\`meeting-transcript-rdd\`)
+### Step 4A — Transcript Triage & US Updates (\`meeting-transcript-rdd\`)
 > Read \`AGENTS.md\` and process the transcript at \`docs/meetings/[file-name.md]\` using \`meeting-transcript-rdd\` and \`rdd-requirements\`. First check if baseline documentation in \`docs/\` exists (if not, run \`reverse-engineering-rdd-ddd\` first). Then cross-reference the transcript against existing \`US-*.md\` files, create new User Stories or update affected ones with a revision history, and **stop for my approval** listing any open business questions.
 
-### Step 3B — Propagate Meeting Changes to the Domain (\`ddd-design-docs\`)
+### Step 4B — Propagate Meeting Changes to the Domain (\`ddd-design-docs\`)
 > Meeting User Stories approved. Apply \`ddd-design-docs\` to update \`UBIQUITOUS-LANGUAGE.md\`, \`CONTEXT-MAP.md\`, and the Aggregates/Contracts affected by the meeting decisions. **Stop and wait for confirmation before changing code.**
 
-### Step 3C — Implement Code Changes (\`ddd-development\`)
+### Step 4C — Implement Code Changes (\`ddd-development\`)
 > Approved. Apply \`ddd-development\` to implement the changes defined in the User Stories and domain model, update unit tests to cover the new Gherkin scenarios, validate with build/tests in the terminal until exit code \`0\`, and update \`STATUS.md\` and \`RELEASE-NOTES.md\`.
 
 ---
 
-## 4. Human-Written Documentation (Validate & Migrate)
+## 5. Human-Written Documentation (Validate & Migrate)
 
 Place legacy or team-written documents inside \`docs/legacy/\`:
 
-### Scenario 4A — Validate Only (Integrity & Writing Quality Audit)
+### Scenario 5A — Validate Only (Integrity & Writing Quality Audit)
 > Read \`AGENTS.md\` and execute **Mode 1 (Audit) only** of the \`docs-audit-and-migration\` skill on the files in \`docs/legacy/\`. Generate the report at \`docs/requirements/AUDIT-REPORT.md\` highlighting broken links/references, contradictions, ambiguities, technical leakage, and Ubiquitous Language conflicts, listing questions for the author without inventing rules.
 
-### Scenario 4B — Validate & Migrate to RDD + DDD Standard
+### Scenario 5B — Validate & Migrate to RDD + DDD Standard
 > Read \`AGENTS.md\` and apply the \`docs-audit-and-migration\` skill to the files in \`docs/legacy/\`. First generate the audit report in \`docs/requirements/AUDIT-REPORT.md\`; if there are no critical blockers, run **Mode 2 (Transformation)** separating business requirements into \`docs/requirements/US-*.md\` (\`rdd-requirements\`) and technical/architectural concepts into \`docs/domain/\` (\`ddd-design-docs\`), preserving source traceability.
 
 ---
 
-## 5. Quality, Testing, Contracts, Refactoring & Security
+## 6. Quality, Testing, Contracts, Refactoring & Security
 
 ### Generate Automated Tests from BDD Criteria (\`bdd-test-generator\`)
 > Read \`AGENTS.md\` and apply \`bdd-test-generator\` for \`docs/requirements/US-001-*.md\`. Ensure every Gherkin scenario has a matching automated test with traceability comments, run the test suite until exit code \`0\`, and output the coverage matrix.
@@ -714,7 +851,7 @@ Place legacy or team-written documents inside \`docs/legacy/\`:
 
 ---
 
-## 6. Daily Resumption & Bug Fixes
+## 7. Daily Resumption & Bug Fixes
 
 ### Resume Work After Closing Terminal or Context Compaction
 > Read \`AGENTS.md\`, \`STATUS.md\`, and \`docs/domain/UBIQUITOUS-LANGUAGE.md\`. Summarize what is already completed and validated on disk and execute the next pending step.
@@ -729,14 +866,14 @@ writeUtf8(
   `# Status do Projeto
 
 ## Concluído e Validado
-- Bootstrap completo da estrutura RDD + DDD (12 skills em \`.pi/skills/\`, \`docs/legacy/\`, \`docs/meetings/\`, \`docs/requirements/\`, \`docs/domain/\`, \`docs/TUTORIAL-PROMPTS.md\`, \`docs/TUTORIAL-PROMPTS.en.md\`, \`AGENTS.md\`).
+- Bootstrap completo da estrutura RDD + DDD + OpenPencil (16 skills em \`.pi/skills/\`, \`docs/legacy/\`, \`docs/meetings/\`, \`docs/requirements/\`, \`docs/design/\`, \`docs/domain/\`, \`docs/TUTORIAL-PROMPTS.md\`, \`docs/TUTORIAL-PROMPTS.en.md\`, \`AGENTS.md\`).
 
 ## Em Andamento
 - Nenhuma User Story ativa.
 
 ## Próximos Passos
-- Consultar \`docs/TUTORIAL-PROMPTS.md\` (ou \`docs/TUTORIAL-PROMPTS.en.md\`) para escolher o fluxo inicial (projeto novo, legado, transcrição de reunião ou documentação humana).
+- Consultar \`docs/TUTORIAL-PROMPTS.md\` (ou \`docs/TUTORIAL-PROMPTS.en.md\`) para escolher o fluxo inicial (projeto novo, prototipação OpenPencil, legado, transcrição de reunião ou documentação humana).
 `
 );
 
-console.log("[OK] Estrutura completa com 12 skills, AGENTS.md, TUTORIAL-PROMPTS.md e TUTORIAL-PROMPTS.en.md criada em UTF-8 puro.");
+console.log("[OK] Estrutura completa com 16 skills (RDD + DDD + OpenPencil), AGENTS.md e guias PT/EN criada em UTF-8 puro.");
