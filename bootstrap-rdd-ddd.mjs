@@ -2,11 +2,28 @@
 import { mkdirSync, writeFileSync, rmSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
-if (existsSync(".dsh")) {
-  rmSync(".dsh", { recursive: true, force: true });
+// Limpa pastas antigas caso existam
+const legacyDirs = [
+  ".dsh",
+  ".pi/skills/run-block-1-po",
+  ".pi/skills/run-block-2-design",
+  ".pi/skills/run-block-3-domain-eng",
+  ".pi/skills/run-block-4-quality",
+];
+
+for (const oldDir of legacyDirs) {
+  if (existsSync(oldDir)) {
+    rmSync(oldDir, { recursive: true, force: true });
+  }
 }
 
 const dirs = [
+  // Orquestradores de Fluxo (Plan -> Design -> Build -> Verify)
+  ".pi/skills/plan-product-backlog",
+  ".pi/skills/design-ui-openpencil",
+  ".pi/skills/build-domain-feature",
+  ".pi/skills/verify-quality-gate",
+
   // Bloco 1: Descoberta, Produto & Planejamento (PO)
   ".pi/skills/docs-audit-and-migration",
   ".pi/skills/meeting-transcript-rdd",
@@ -48,6 +65,117 @@ const writeUtf8 = (relPath, content) => {
   const fullPath = join(process.cwd(), relPath);
   writeFileSync(fullPath, content.trimStart(), { encoding: "utf8" });
 };
+
+// ============================================================================
+// ORQUESTRADORES DE FLUXO (PLAN -> DESIGN -> BUILD -> VERIFY)
+// ============================================================================
+
+// O1. plan-product-backlog
+writeUtf8(
+  ".pi/skills/plan-product-backlog/SKILL.md",
+  `---
+name: plan-product-backlog
+description: Orquestrador de Produto e PO. Encadeia automaticamente docs-audit-and-migration, meeting-transcript-rdd, rdd-requirements e sprint-planner-scrum para gerar requisitos, User Stories BDD e plano de sprint.
+---
+
+# Pipeline Automático: Planejamento de Produto & Backlog (PO)
+
+Execute sequencialmente as etapas abaixo ancoradas no disco, respeitando integralmente as regras de cada sub-skill:
+
+1. **Triagem de Entradas Existentes:**
+   - Se houver arquivos não migrados em \`docs/legacy/\`, execute \`docs-audit-and-migration\` (gerando \`docs/requirements/AUDIT-REPORT.md\` e migrando o que não tiver bloqueios).
+   - Se houver transcrições novas em \`docs/meetings/\`, execute \`meeting-transcript-rdd\` para cruzar com as USs vigentes.
+
+2. **Formalização de Requisitos (\`rdd-requirements\`):**
+   - Para a demanda solicitada (ou itens extraídos acima), crie/atualize as User Stories em \`docs/requirements/US-<numero>-<slug>.md\` com Narrativa PO, Regras de Negócio Numeradas, Cenários BDD (Gherkin) e Termos Candidatos.
+   - Se houver ambiguidades críticas de negócio, registre-as claramente e **pare para perguntar** antes de avançar.
+
+3. **Planejamento Técnico (\`sprint-planner-scrum\`):**
+   - Quebre as User Stories geradas em tarefas atômicas por camada DDD (\`domain/\` -> \`application/\` -> \`infrastructure/\` -> \`interfaces/\` -> \`tests/\`) em \`docs/SPRINT-PLAN.md\`, incluindo o grafo de dependências Mermaid.
+
+4. **Portão de Saída (Gate PO):**
+   - Atualize \`STATUS.md\` e **pare** apresentando o resumo das User Stories e do plano de sprint para aprovação antes de avançar para o design ou implementação.
+`
+);
+
+// O2. design-ui-openpencil
+writeUtf8(
+  ".pi/skills/design-ui-openpencil/SKILL.md",
+  `---
+name: design-ui-openpencil
+description: Orquestrador de Design Visual (OpenPencil). Encadeia automaticamente openpencil-wireframe-from-us, openpencil-bdd-visual-audit e openpencil-design-tokens para prototipar e validar telas antes do frontend.
+---
+
+# Pipeline Automático: Design Visual & Prototipação (OpenPencil)
+
+Execute sequencialmente para a User Story alvo, respeitando integralmente as regras de cada sub-skill:
+
+1. **Prototipação Orientada ao Domínio (\`openpencil-wireframe-from-us\`):**
+   - Leia \`docs/requirements/US-*.md\` e \`docs/domain/UBIQUITOUS-LANGUAGE.md\` e gere os wireframes em \`docs/design/US-<numero>-<slug>.op\` cobrindo Estado Principal, Estado Vazio, Loading e Estados de Erro dos cenários Gherkin.
+
+2. **Auditoria Visual BDD (\`openpencil-bdd-visual-audit\`):**
+   - Cruza o protótipo gerado com todos os cenários Gherkin da US e a Linguagem Ubíqua, corrigindo automaticamente qualquer campo obrigatório, restrição de perfil ou mensagem de erro faltante no layout.
+
+3. **Sincronização de Design Tokens (\`openpencil-design-tokens\`):**
+   - Se existir \`docs/design/design-system.op\`, sincronize paleta, tipografia e espaçamentos com o tema do projeto e atualize \`docs/design/DESIGN-TOKENS.md\`.
+
+4. **Portão de Saída (Gate Visual):**
+   - Atualize \`STATUS.md\` e **pare** solicitando aprovação visual do protótipo antes de gerar código de frontend.
+`
+);
+
+// O3. build-domain-feature
+writeUtf8(
+  ".pi/skills/build-domain-feature/SKILL.md",
+  `---
+name: build-domain-feature
+description: Orquestrador de Engenharia e Domínio. Encadeia automaticamente reverse-engineering-rdd-ddd (se legado), ddd-design-docs, ddd-development/safe-refactoring-ddd, openpencil-to-frontend e api-contract-sync.
+---
+
+# Pipeline Automático: Modelagem DDD, Implementação & Contratos
+
+Execute sequencialmente para a User Story ou módulo alvo, respeitando integralmente as regras de cada sub-skill:
+
+1. **Verificação de Baseline (\`reverse-engineering-rdd-ddd\`):**
+   - Se \`src/\` já contiver código sem documentação correspondente em \`docs/domain/\`, execute primeiro a engenharia reversa em 4 etapas para mapear o contexto existente.
+
+2. **Modelagem Tática & SDD (\`ddd-design-docs\`):**
+   - Atualize \`docs/domain/UBIQUITOUS-LANGUAGE.md\`, \`docs/domain/CONTEXT-MAP.md\`, Entities, Aggregate Roots, Value Objects, Domain Events, Domain Services, Ports/Repositories e ADRs no disco antes de codar.
+
+3. **Implementação Limpa (\`ddd-development\` / \`safe-refactoring-ddd\` / \`openpencil-to-frontend\`):**
+   - Implemente nas camadas \`domain/\`, \`application/\`, \`interfaces/\` e \`infrastructure/\` respeitando Clean Architecture, Clean Code e proibição de modelos anêmicos (use \`safe-refactoring-ddd\` com testes de caracterização se for refatoração de código legado).
+   - Se houver protótipo aprovado em \`docs/design/\`, implemente a interface desacoplada com \`openpencil-to-frontend\` sem regras de negócio na UI.
+
+4. **Sincronização de Contratos (\`api-contract-sync\`):**
+   - Atualize \`docs/domain/API-CONTRACTS.md\` com rotas, DTOs, payloads, status codes e alertas de breaking changes reais.
+`
+);
+
+// O4. verify-quality-gate
+writeUtf8(
+  ".pi/skills/verify-quality-gate/SKILL.md",
+  `---
+name: verify-quality-gate
+description: Orquestrador de Qualidade, Testes e Segurança. Encadeia automaticamente bdd-test-generator, pr-architecture-reviewer e security-owasp-audit antes de concluir a entrega.
+---
+
+# Pipeline Automático: Portão de Qualidade, Testes & Segurança
+
+Execute sequencialmente antes de concluir a entrega, respeitando integralmente as regras de cada sub-skill:
+
+1. **Cobertura BDD (\`bdd-test-generator\`):**
+   - Gere e execute testes unitários e de integração cobrindo 100% dos cenários Gherkin da US alvo com rastreabilidade (\`// Ref: US-xxx\`) até obter código de saída \`0\`.
+
+2. **Revisão Arquitetural (\`pr-architecture-reviewer\`):**
+   - Audite o \`git diff\` contra Clean Architecture, DDD, Clean Code e Linguagem Ubíqua. Se houver violações, corrija-as e reexecute os testes.
+
+3. **Auditoria de Segurança (\`security-owasp-audit\`):**
+   - Verifique segredos expostos, validação de DTOs, injeção e controle de acesso/IDOR em \`src/\`, corrigindo achados críticos ou altos.
+
+4. **Fechamento:**
+   - Atualize \`STATUS.md\` e \`docs/requirements/RELEASE-NOTES.md\` com a entrega validada.
+`
+);
 
 // ============================================================================
 // BLOCO 1: DESCOBERTA, PRODUTO & PLANEJAMENTO
@@ -549,13 +677,25 @@ Inspecione o repositório real no disco verificando os seguintes vetores crític
 );
 
 // ============================================================================
-// ORQUESTRADOR: AGENTS.md
+// ORQUESTRADOR MESTRE: AGENTS.md
 // ============================================================================
 writeUtf8(
   "AGENTS.md",
-  `# Diretrizes Mestre: RDD + DDD + Clean Architecture + Clean Code
+  `# Diretrizes Mestre: RDD + DDD + Clean Architecture + Clean Code + OpenPencil
 
-Você é um Engenheiro de Software Sênior e Arquiteto de Sistemas. Todo desenvolvimento, design e documentação neste repositório segue estritamente o pipeline **RDD (Requirements -> Documentation -> Development)** ancorado no disco:
+Você é um Engenheiro de Software Sênior e Arquiteto de Sistemas. Todo desenvolvimento, design e documentação neste repositório segue estritamente o pipeline **RDD (Requirements -> Documentation -> Development)** ancorado no disco.
+
+Você pode operar via **Orquestradores de Fluxo** (que encadeiam automaticamente cada etapa) ou acionando as **16 skills atômicas** diretamente:
+
+## Orquestradores de Fluxo (Atalhos Automáticos)
+- **\`plan-product-backlog\`:** Encadeia \`docs-audit-and-migration\` -> \`meeting-transcript-rdd\` -> \`rdd-requirements\` -> \`sprint-planner-scrum\`. **Pare ao concluir** para aprovação das User Stories.
+- **\`design-ui-openpencil\`:** Encadeia \`openpencil-wireframe-from-us\` -> \`openpencil-bdd-visual-audit\` -> \`openpencil-design-tokens\`. **Pare ao concluir** para aprovação visual em \`docs/design/\`.
+- **\`build-domain-feature\`:** Encadeia \`reverse-engineering-rdd-ddd\` (se legado sem docs) -> \`ddd-design-docs\` -> \`ddd-development\` / \`safe-refactoring-ddd\` / \`openpencil-to-frontend\` -> \`api-contract-sync\`.
+- **\`verify-quality-gate\`:** Encadeia \`bdd-test-generator\` -> \`pr-architecture-reviewer\` -> \`security-owasp-audit\` -> atualização de \`STATUS.md\` e \`RELEASE-NOTES.md\`.
+
+---
+
+## Regras Detalhadas por Etapa (16 Skills Atômicas)
 
 1. **[Documentação Humana] Validação e Migração (\`docs-audit-and-migration\`):**
    - Sempre que o usuário fornecer documentos humanos (em \`docs/legacy/\` ou pasta indicada) para validar ou converter, execute \`docs-audit-and-migration\`: primeiro audite integridade, clareza e ambiguidades em \`docs/requirements/AUDIT-REPORT.md\` e, após validação, transforme para o padrão RDD + DDD (\`docs/requirements/\` e \`docs/domain/\`).
@@ -619,7 +759,7 @@ writeUtf8(
   `# Release Notes
 
 ## [Não Lançado]
-- Estrutura inicial RDD + DDD + OpenPencil (16 skills) configurada.
+- Estrutura inicial RDD + DDD + OpenPencil (4 Orquestradores de Fluxo + 16 Skills) configurada.
 `
 );
 
@@ -629,13 +769,29 @@ writeUtf8(
 
 *[English Version](TUTORIAL-PROMPTS.en.md)*
 
-Este documento reúne os prompts padronizados para operar todas as **16 skills** do pipeline **RDD (Requirements · Documentation · Development)** combinado com **DDD**, **Clean Architecture**, **Clean Code** e **OpenPencil**.
+Este documento reúne os prompts padronizados para operar tanto os **4 Orquestradores Automáticos** quanto todas as **16 skills atômicas** do pipeline **RDD (Requirements · Documentation · Development)** combinado com **DDD**, **Clean Architecture**, **Clean Code** e **OpenPencil**.
 
 > **Regra de Ouro:** Sempre que mudar de fase grande (ex.: sair da modelagem para a codificação) ou iniciar uma nova User Story, abra uma **sessão limpa** na raiz do projeto para manter o contexto enxuto e evitar alucinações.
 
 ---
 
-## 1. Projeto Novo (Começando do Zero — Fluxo RDD + DDD Completo)
+## 0. Modo Rápido — Orquestradores Automáticos (1 Comando por Etapa)
+
+### 1. Planejar Produto, Atas, Docs Legados & Backlog (\`plan-product-backlog\`)
+> Leia \`AGENTS.md\` e execute \`plan-product-backlog\` para: **[descreva a demanda ou aponte \`docs/meetings/\` / \`docs/legacy/\`]**.
+
+### 2. Criar e Auditar Telas no OpenPencil (\`design-ui-openpencil\`)
+> Leia \`AGENTS.md\` e execute \`design-ui-openpencil\` para a \`US-001\`.
+
+### 3. Modelar DDD, Codar e Sincronizar Contratos (\`build-domain-feature\`)
+> Leia \`AGENTS.md\` e execute \`build-domain-feature\` para a \`US-001\`.
+
+### 4. Rodar Testes BDD, Revisão de Arquitetura e Segurança (\`verify-quality-gate\`)
+> Leia \`AGENTS.md\` e execute \`verify-quality-gate\` para a \`US-001\`.
+
+---
+
+## 1. Projeto Novo (Começando do Zero — Passo a Passo Granular)
 
 ### Passo 1A — Fase [R]: Especificar Requisito e Critérios BDD (\`rdd-requirements\`)
 > Leia \`AGENTS.md\` e aplique a skill \`rdd-requirements\`. Quero criar a funcionalidade: **[descreva a demanda em linguagem de negócio]**. Formalize a User Story, as regras de negócio e os cenários BDD (Gherkin) em \`docs/requirements/\`, extraia os termos candidatos para a Linguagem Ubíqua e **pare para minha revisão** antes de avançar.
@@ -748,13 +904,29 @@ writeUtf8(
 
 *[Versão em Português](TUTORIAL-PROMPTS.md)*
 
-This document provides standardized prompts to operate all **16 skills** in the **RDD (Requirements · Documentation · Development)** pipeline combined with **DDD**, **Clean Architecture**, **Clean Code**, and **OpenPencil**.
+This document provides standardized prompts to operate both the **4 Flow Orchestrators** and all **16 atomic skills** in the **RDD (Requirements · Documentation · Development)** pipeline combined with **DDD**, **Clean Architecture**, **Clean Code**, and **OpenPencil**.
 
 > **Golden Rule:** Whenever switching between major phases (e.g., moving from domain modeling to coding) or starting a new User Story, open a **clean session** in the project root to keep the context lean and prevent hallucinations.
 
 ---
 
-## 1. Greenfield Project (Starting from Scratch — Full RDD + DDD Flow)
+## 0. Fast Mode — Flow Orchestrators (1 Command per Stage)
+
+### 1. Plan Product, Transcripts, Legacy Docs & Backlog (\`plan-product-backlog\`)
+> Read \`AGENTS.md\` and run \`plan-product-backlog\` for: **[describe the feature or point to \`docs/meetings/\` / \`docs/legacy/\`]**.
+
+### 2. Design & Audit Screens in OpenPencil (\`design-ui-openpencil\`)
+> Read \`AGENTS.md\` and run \`design-ui-openpencil\` for \`US-001\`.
+
+### 3. Model DDD, Implement & Sync Contracts (\`build-domain-feature\`)
+> Read \`AGENTS.md\` and run \`build-domain-feature\` for \`US-001\`.
+
+### 4. Run BDD Tests, Architecture Review & Security Audit (\`verify-quality-gate\`)
+> Read \`AGENTS.md\` and run \`verify-quality-gate\` for \`US-001\`.
+
+---
+
+## 1. Greenfield Project (Starting from Scratch — Granular Step-by-Step)
 
 ### Step 1A — Phase [R]: Specify Requirements & BDD Criteria (\`rdd-requirements\`)
 > Read \`AGENTS.md\` and apply the \`rdd-requirements\` skill. I want to build the following feature: **[describe the feature in business language]**. Formalize the User Story, business rules, and BDD (Gherkin) scenarios in \`docs/requirements/\`, extract candidate terms for the Ubiquitous Language, and **stop for my review** before moving forward.
@@ -866,14 +1038,14 @@ writeUtf8(
   `# Status do Projeto
 
 ## Concluído e Validado
-- Bootstrap completo da estrutura RDD + DDD + OpenPencil (16 skills em \`.pi/skills/\`, \`docs/legacy/\`, \`docs/meetings/\`, \`docs/requirements/\`, \`docs/design/\`, \`docs/domain/\`, \`docs/TUTORIAL-PROMPTS.md\`, \`docs/TUTORIAL-PROMPTS.en.md\`, \`AGENTS.md\`).
+- Bootstrap completo da estrutura RDD + DDD + OpenPencil (4 Orquestradores de Fluxo + 16 Skills em \`.pi/skills/\`, \`docs/legacy/\`, \`docs/meetings/\`, \`docs/requirements/\`, \`docs/design/\`, \`docs/domain/\`, \`docs/TUTORIAL-PROMPTS.md\`, \`docs/TUTORIAL-PROMPTS.en.md\`, \`AGENTS.md\`).
 
 ## Em Andamento
 - Nenhuma User Story ativa.
 
 ## Próximos Passos
-- Consultar \`docs/TUTORIAL-PROMPTS.md\` (ou \`docs/TUTORIAL-PROMPTS.en.md\`) para escolher o fluxo inicial (projeto novo, prototipação OpenPencil, legado, transcrição de reunião ou documentação humana).
+- Consultar \`docs/TUTORIAL-PROMPTS.md\` (ou \`docs/TUTORIAL-PROMPTS.en.md\`) e executar \`plan-product-backlog\` para iniciar o fluxo.
 `
 );
 
-console.log("[OK] Estrutura completa com 16 skills (RDD + DDD + OpenPencil), AGENTS.md e guias PT/EN criada em UTF-8 puro.");
+console.log("[OK] Estrutura completa com 4 Orquestradores + 16 Skills detalhadas, AGENTS.md e guias PT/EN criada em UTF-8 puro.");
