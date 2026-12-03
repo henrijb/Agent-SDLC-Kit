@@ -1,6 +1,6 @@
-# Pi RDD + DDD Kit
+# Pi RDD + DDD + OpenPencil Kit
 
-🌎 **Idioma / Language:** **Português** | [English](README.en.md)
+*[English Version](README.en.md)*
 
 Kit de inicialização (*bootstrap*) em **Node.js (UTF-8 puro)** que configura automaticamente um pipeline completo de engenharia de software orientada a **RDD (Requirements · Documentation · Development)**, **DDD (Domain-Driven Design)**, **Clean Architecture**, **Clean Code** e **OpenPencil** para agentes de codificação compatíveis com o padrão **Agent Skills** (`.pi/skills/`).
 
@@ -10,49 +10,49 @@ Kit de inicialização (*bootstrap*) em **Node.js (UTF-8 puro)** que configura a
 
 Ao executar `bootstrap-rdd-ddd.mjs` na raiz de um projeto, ele cria e inicializa em **UTF-8 puro** (sem dependências externas):
 
-### 1. 4 Orquestradores de Fluxo (Automação Ponta a Ponta)
-Para operar o pipeline com **apenas 1 comando por fase**, o kit inclui 4 skills orquestradoras que encadeiam automaticamente as skills atômicas no disco:
+### 1. 4 Orquestradores de Fluxo (`Plan -> Design -> Build -> Verify`)
+Atalhos de alto nível que encadeiam automaticamente todas as etapas no disco:
+- **`plan-product-backlog`:** Encadeia `docs-audit-and-migration` $\rightarrow$ `meeting-transcript-rdd` $\rightarrow$ `rdd-requirements` $\rightarrow$ `sprint-planner-scrum` (com portão de aprovação PO).
+- **`design-ui-openpencil`:** Encadeia `openpencil-wireframe-from-us` $\rightarrow$ `openpencil-bdd-visual-audit` $\rightarrow$ `openpencil-design-tokens` (com portão de aprovação visual).
+- **`build-domain-feature`:** Encadeia `reverse-engineering-rdd-ddd` (se legado sem docs) $\rightarrow$ `ddd-design-docs` $\rightarrow$ `ddd-development` / `safe-refactoring-ddd` / `openpencil-to-frontend` $\rightarrow$ `api-contract-sync`.
+- **`verify-quality-gate`:** Encadeia `bdd-test-generator` $\rightarrow$ `bug-and-vulnerability-scanner` $\rightarrow$ `pr-architecture-reviewer` $\rightarrow$ `security-owasp-audit` $\rightarrow$ fechamento de `STATUS.md` e `RELEASE-NOTES.md`.
 
-- **`plan-product-backlog` (Planejar Produto & Backlog):** Encadeia `docs-audit-and-migration` $\rightarrow$ `meeting-transcript-rdd` $\rightarrow$ `rdd-requirements` $\rightarrow$ `sprint-planner-scrum`, parando no portão de aprovação das User Stories.
-- **`design-ui-openpencil` (Prototipar Interface Visual):** Encadeia `openpencil-wireframe-from-us` $\rightarrow$ `openpencil-bdd-visual-audit` $\rightarrow$ `openpencil-design-tokens`, parando para revisão visual em `docs/design/`.
-- **`build-domain-feature` (Modelar Domínio & Implementar):** Encadeia `reverse-engineering-rdd-ddd` (se legado sem docs) $\rightarrow$ `ddd-design-docs` $\rightarrow$ `ddd-development` / `safe-refactoring-ddd` / `openpencil-to-frontend` $\rightarrow$ `api-contract-sync`.
-- **`verify-quality-gate` (Portão de Qualidade & Segurança):** Encadeia `bdd-test-generator` $\rightarrow$ `pr-architecture-reviewer` $\rightarrow$ `security-owasp-audit` e atualiza `STATUS.md` e `RELEASE-NOTES.md`.
-
-### 2. 16 Agent Skills Atômicas em `.pi/skills/`
-- **Descoberta, Produto & Planejamento (PO):**
+### 2. 17 Agent Skills Atômicas Especializadas em `.pi/skills/`
+- **Bloco 1 — Descoberta, Produto & Planejamento (PO):**
   - `docs-audit-and-migration`: Audita documentação escrita por humanos (links quebrados, ambiguidades, vazamento técnico, conflitos de termos) e converte para RDD + DDD.
   - `meeting-transcript-rdd`: Processa transcrições de reuniões em `docs/meetings/` para criar novas User Stories ou atualizar histórias existentes.
   - `rdd-requirements`: Transforma demandas em User Stories, Regras de Negócio e Critérios de Aceite BDD (Gherkin).
   - `sprint-planner-scrum`: Quebra User Stories aprovadas em tarefas técnicas atômicas por camada DDD (`docs/SPRINT-PLAN.md`).
-- **Design Visual & Prototipação (OpenPencil):**
-  - `openpencil-wireframe-from-us`: Gera protótipos e wireframes em `docs/design/` a partir das User Stories usando os termos oficiais da Linguagem Ubíqua e cobrindo estados feliz, vazio, *loading* e erro.
-  - `openpencil-bdd-visual-audit`: Audita os frames do OpenPencil contra os cenários BDD (Gherkin) das User Stories antes da codificação do frontend.
-  - `openpencil-design-tokens`: Extrai cores, tipografia e espaçamentos de `docs/design/design-system.op` e sincroniza os design tokens do projeto (`docs/design/DESIGN-TOKENS.md`).
-  - `openpencil-to-frontend`: Converte layouts aprovados em componentes de frontend limpos conectados aos DTOs de `docs/domain/API-CONTRACTS.md`, sem duplicar regras de negócio na UI.
-- **Domínio, Engenharia & Contratos:**
+- **Bloco 2 — Design & Prototipação (OpenPencil):**
+  - `openpencil-wireframe-from-us`: Gera wireframes e estados de interface (principal, vazio, *loading*, erro) no OpenPencil (`docs/design/*.op`) usando a Linguagem Ubíqua.
+  - `openpencil-bdd-visual-audit`: Cruza os protótipos do OpenPencil com os cenários Gherkin das User Stories antes da codificação.
+  - `openpencil-design-tokens`: Extrai cores, tipografia e espaçamentos de `docs/design/design-system.op` e sincroniza os tokens do tema.
+  - `openpencil-to-frontend`: Converte layouts aprovados em componentes de apresentação limpos conectados aos DTOs de `API-CONTRACTS.md`, sem regras de negócio na UI.
+- **Bloco 3 — Domínio, Engenharia & Contratos:**
   - `reverse-engineering-rdd-ddd`: Faz engenharia reversa de repositórios existentes para reconstruir Mapa de Contextos, Linguagem Ubíqua, ADRs, User Stories e diagnóstico técnico.
   - `ddd-design-docs`: Modela Bounded Contexts, Aggregates, Entities, Value Objects, Domain Events, Ports e ADRs antes da codificação.
   - `ddd-development`: Implementa código nas camadas `domain/`, `application/`, `interfaces/` e `infrastructure/` seguindo Clean Architecture, Clean Code e bloqueando modelos anêmicos.
   - `safe-refactoring-ddd`: Refatora módulos legados em passos seguros protegidos por testes de caracterização.
   - `api-contract-sync`: Sincroniza rotas e DTOs reais com `docs/domain/API-CONTRACTS.md` e detecta *breaking changes*.
-- **Qualidade, Testes & Segurança:**
+- **Bloco 4 — Qualidade, Bugs, Testes & Segurança:**
   - `bdd-test-generator`: Gera testes unitários e de integração rastreados aos cenários Gherkin das User Stories.
+  - `bug-and-vulnerability-scanner`: Realiza varredura profunda no código em busca de bugs lógicos, *edge cases*, *race conditions*, vazamentos de recursos e falhas CWE/OWASP (`BUG-SECURITY-REPORT.md`).
   - `pr-architecture-reviewer`: Audita o `git diff` em modo somente leitura contra violações de arquitetura e Linguagem Ubíqua.
-  - `security-owasp-audit`: Verifica segredos expostos, validação de DTOs, controle de acesso e vulnerabilidades OWASP.
+  - `security-owasp-audit`: Verifica segredos expostos, `.gitignore`, validação de DTOs e controle de acesso OWASP.
 
-### 3. Orquestrador Mestre (`AGENTS.md`) e Estrutura Viva (`docs/`)
+### 3. Orquestrador de Regras (`AGENTS.md`) e Documentação Viva
 ```text
-├── AGENTS.md                        # Diretrizes mestre, Orquestradores e 16 skills
+├── AGENTS.md                        # Diretrizes mestre, orquestradores e roteamento das 17 skills
 ├── STATUS.md                        # Estado vivo da entrega e dívidas técnicas
-├── .pi/skills/                      # 4 Orquestradores + 16 Skills atômicas
+├── .pi/skills/                      # 4 Orquestradores + 17 Agent Skills atômicas
 ├── docs/
 │   ├── TUTORIAL-PROMPTS.md          # Guia de prompts em Português
 │   ├── TUTORIAL-PROMPTS.en.md       # Guia de prompts em Inglês
 │   ├── legacy/                      # Entrada de documentos humanos para auditoria/migração
 │   ├── meetings/                    # Transcrições de reuniões de alinhamento
-│   ├── requirements/                # User Stories (BDD/Gherkin) e Release Notes
+│   ├── requirements/                # User Stories (BDD/Gherkin), Relatórios e Release Notes
 │   ├── design/                      # Protótipos OpenPencil (.op) e Design Tokens
-│   └── domain/                      # Linguagem Ubíqua, Context Map e ADRs
+│   └── domain/                      # Linguagem Ubíqua, Context Map, Contratos e ADRs
 └── src/                             # Código-fonte organizado por Bounded Context
 ```
 
@@ -62,7 +62,7 @@ Para operar o pipeline com **apenas 1 comando por fase**, o kit inclui 4 skills 
 
 - **Node.js** `v18+` instalado (utiliza apenas módulos nativos `node:fs` e `node:path`).
 - Um agente de codificação compatível com `AGENTS.md` e `.pi/skills/` (ex.: Pi Coding Agent).
-- *(Opcional)* **OpenPencil** (local ou web via MCP) para prototipação visual e sincronização de design tokens.
+- *(Opcional)* **OpenPencil** (app local ou servidor web/MCP) para prototipação visual em `docs/design/`.
 
 ---
 
@@ -80,7 +80,7 @@ Para operar o pipeline com **apenas 1 comando por fase**, o kit inclui 4 skills 
    ```
 
 ### Opção 2: Execução direta via GitHub (`npx`)
-Com o `package.json` configurado na raiz deste repositório (`"bin": { "pi-rdd-ddd-kit": "./bootstrap-rdd-ddd.mjs" }`), você pode inicializar qualquer projeto novo com um único comando sem clonar:
+Adicionando um `package.json` na raiz deste repositório com `"bin": { "pi-rdd-ddd-kit": "./bootstrap-rdd-ddd.mjs" }`, você pode inicializar qualquer projeto novo com um único comando:
 ```bash
 npx github:<seu-usuario>/pi-rdd-ddd-kit
 ```
@@ -89,16 +89,15 @@ npx github:<seu-usuario>/pi-rdd-ddd-kit
 
 ## Como Utilizar
 
-Após rodar o bootstrap, abra uma **sessão limpa** do seu agente na raiz do projeto e utilize os **4 Orquestradores de Fluxo** (ou acione as skills individualmente conforme detalhado em `docs/TUTORIAL-PROMPTS.md`):
+Abra seu agente na raiz do projeto e utilize os **4 Orquestradores de Fluxo** (os prompts detalhados e granulares estão em `docs/TUTORIAL-PROMPTS.md` e `docs/TUTORIAL-PROMPTS.en.md`):
 
-### Fluxo Rápido (1 Comando por Etapa)
-1. **Planejar Produto, Atas & Backlog (`plan-product-backlog`):**
-   > *"Leia `AGENTS.md` e execute `plan-product-backlog` para: **[descreva a demanda ou aponte `docs/meetings/` / `docs/legacy/`]**."*
-2. **Prototipar e Auditar Telas no OpenPencil (`design-ui-openpencil`):**
+1. **Planejar Produto & Backlog (`plan-product-backlog`):**
+   > *"Leia `AGENTS.md` e execute `plan-product-backlog` para: [descreva a demanda ou aponte `docs/meetings/` / `docs/legacy/`]."*
+2. **Prototipar Interface no OpenPencil (`design-ui-openpencil`):**
    > *"Leia `AGENTS.md` e execute `design-ui-openpencil` para a `US-001`."*
-3. **Modelar Domínio DDD, Implementar & Sincronizar Contratos (`build-domain-feature`):**
+3. **Modelar Domínio, Codar e Sincronizar Contratos (`build-domain-feature`):**
    > *"Leia `AGENTS.md` e execute `build-domain-feature` para a `US-001`."*
-4. **Rodar Testes BDD, Revisão de Arquitetura & Segurança (`verify-quality-gate`):**
+4. **Rodar Testes BDD, Caça a Bugs/Vulnerabilidades, Revisão e Segurança (`verify-quality-gate`):**
    > *"Leia `AGENTS.md` e execute `verify-quality-gate` para a `US-001`."*
 
 ---

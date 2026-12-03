@@ -45,6 +45,7 @@ const dirs = [
 
   // Bloco 4: Qualidade, Testes & Segurança
   ".pi/skills/bdd-test-generator",
+  ".pi/skills/bug-and-vulnerability-scanner",
   ".pi/skills/pr-architecture-reviewer",
   ".pi/skills/security-owasp-audit",
 
@@ -156,7 +157,7 @@ writeUtf8(
   ".pi/skills/verify-quality-gate/SKILL.md",
   `---
 name: verify-quality-gate
-description: Orquestrador de Qualidade, Testes e Segurança. Encadeia automaticamente bdd-test-generator, pr-architecture-reviewer e security-owasp-audit antes de concluir a entrega.
+description: Orquestrador de Qualidade, Testes e Segurança. Encadeia automaticamente bdd-test-generator, bug-and-vulnerability-scanner, pr-architecture-reviewer e security-owasp-audit antes de concluir a entrega.
 ---
 
 # Pipeline Automático: Portão de Qualidade, Testes & Segurança
@@ -166,13 +167,16 @@ Execute sequencialmente antes de concluir a entrega, respeitando integralmente a
 1. **Cobertura BDD (\`bdd-test-generator\`):**
    - Gere e execute testes unitários e de integração cobrindo 100% dos cenários Gherkin da US alvo com rastreabilidade (\`// Ref: US-xxx\`) até obter código de saída \`0\`.
 
-2. **Revisão Arquitetural (\`pr-architecture-reviewer\`):**
+2. **Varredura de Bugs e Vulnerabilidades (\`bug-and-vulnerability-scanner\`):**
+   - Analise profundamente o código-fonte em busca de bugs lógicos, *edge cases*, *race conditions*, vazamentos de recursos e falhas CWE/OWASP, gerando \`docs/requirements/BUG-SECURITY-REPORT.md\` e corrigindo achados críticos e altos.
+
+3. **Revisão Arquitetural (\`pr-architecture-reviewer\`):**
    - Audite o \`git diff\` contra Clean Architecture, DDD, Clean Code e Linguagem Ubíqua. Se houver violações, corrija-as e reexecute os testes.
 
-3. **Auditoria de Segurança (\`security-owasp-audit\`):**
-   - Verifique segredos expostos, validação de DTOs, injeção e controle de acesso/IDOR em \`src/\`, corrigindo achados críticos ou altos.
+4. **Auditoria de Segurança & Hardening (\`security-owasp-audit\`):**
+   - Verifique segredos expostos, \`.gitignore\`, validação de DTOs e controle de acesso em \`src/\`, corrigindo achados críticos ou altos.
 
-4. **Fechamento:**
+5. **Fechamento:**
    - Atualize \`STATUS.md\` e \`docs/requirements/RELEASE-NOTES.md\` com a entrega validada.
 `
 );
@@ -621,7 +625,44 @@ description: Gera e valida testes unitários e de integração diretamente a par
 `
 );
 
-// 15. pr-architecture-reviewer
+// 15. bug-and-vulnerability-scanner
+writeUtf8(
+  ".pi/skills/bug-and-vulnerability-scanner/SKILL.md",
+  `---
+name: bug-and-vulnerability-scanner
+description: Analisa profundamente o código-fonte em busca de bugs lógicos, edge cases, condições de corrida, vazamentos de recursos, falhas de tratamento de erro e vulnerabilidades de segurança (CWE/OWASP).
+---
+
+# Auditoria Profunda de Bugs e Vulnerabilidades
+
+Inspecione os arquivos reais do projeto em \`src/\` (ou os arquivos alterados no \`git diff\`) sem presumir comportamentos. Execute a análise em **4 frentes obrigatórias**:
+
+## 1. Bugs Lógicos e Casos de Borda (Edge Cases)
+- **Condições e Limites:** Erros *off-by-one* (\`<\` vs \`<=\`), divisões por zero, overflow numérico, comparações frouxas (\`==\` vs \`===\`) e mutação acidental de objetos/arrays compartilhados.
+- **Nulos e Estados Inválidos:** Desreferência de \`null\`/\`undefined\`, acessos sem verificação de existência e estados de domínio inconsistentes que violam invariantes.
+- **Fluxo Assíncrono e Concorrência:** Promises sem \`await\` ou sem tratamento de rejeição, *race conditions* em leitura/escrita simultânea e *deadlocks*.
+
+## 2. Vazamentos de Recursos e Estabilidade
+- Conexões de banco de dados, streams, arquivos, timers ou listeners abertos sem fechamento garantido (\`try/finally\` ou \`using\`).
+- Loops infinitos ou recursões sem condição de parada segura.
+- Blocos \`catch\` vazios ou que engolem exceções silenciosamente mascarando falhas críticas.
+
+## 3. Vulnerabilidades de Segurança no Código (CWE / OWASP)
+- **Injeção e Execução:** SQL/NoSQL Injection, Command Injection (\`exec\`, \`spawn\` com entrada não sanitizada), XSS e SSTI.
+- **Acesso a Arquivos e Rede:** *Path Traversal* (\`../\`), *SSRF* (requisições HTTP com URLs controladas pelo usuário) e desserialização insegura.
+- **Quebra de Autorização e Criptografia:** Falhas de *IDOR* (acesso a recursos de outro usuário sem checar posse), uso de algoritmos fracos (\`MD5\`, \`SHA1\`, \`Math.random()\` para tokens) e exposição de dados sensíveis em logs ou respostas de erro.
+
+## 4. Relatório Acionável (\`docs/requirements/BUG-SECURITY-REPORT.md\`)
+- Liste cada achado ordenado por severidade (**CRÍTICO**, **ALTO**, **MÉDIO**, **BAIXO**) contendo:
+  - **Arquivo e Linha:** \`caminho/arquivo:linha\`
+  - **Categoria:** Bug Lógico / Concorrência / Vazamento / Vulnerabilidade (CWE)
+  - **Cenário de Falha:** Como reproduzir o erro ou explorar a falha
+  - **Correção Recomendada:** Trecho objetivo de correção alinhado à Clean Architecture e DDD.
+- Se autorizado pelo usuário (ou acionado via \`verify-quality-gate\`), aplique as correções nos achados **CRÍTICOS** e **ALTOS** e valide rodando a suíte de testes e linter até obter saída \`0\`.
+`
+);
+
+// 16. pr-architecture-reviewer
 writeUtf8(
   ".pi/skills/pr-architecture-reviewer/SKILL.md",
   `---
@@ -647,7 +688,7 @@ Você atua como **Arquiteto Revisor**. **Não modifique arquivos de código**; a
 `
 );
 
-// 16. security-owasp-audit
+// 17. security-owasp-audit
 writeUtf8(
   ".pi/skills/security-owasp-audit/SKILL.md",
   `---
@@ -685,17 +726,17 @@ writeUtf8(
 
 Você é um Engenheiro de Software Sênior e Arquiteto de Sistemas. Todo desenvolvimento, design e documentação neste repositório segue estritamente o pipeline **RDD (Requirements -> Documentation -> Development)** ancorado no disco.
 
-Você pode operar via **Orquestradores de Fluxo** (que encadeiam automaticamente cada etapa) ou acionando as **16 skills atômicas** diretamente:
+Você pode operar via **Orquestradores de Fluxo** (que encadeiam automaticamente cada etapa) ou acionando as **17 skills atômicas** diretamente:
 
 ## Orquestradores de Fluxo (Atalhos Automáticos)
 - **\`plan-product-backlog\`:** Encadeia \`docs-audit-and-migration\` -> \`meeting-transcript-rdd\` -> \`rdd-requirements\` -> \`sprint-planner-scrum\`. **Pare ao concluir** para aprovação das User Stories.
 - **\`design-ui-openpencil\`:** Encadeia \`openpencil-wireframe-from-us\` -> \`openpencil-bdd-visual-audit\` -> \`openpencil-design-tokens\`. **Pare ao concluir** para aprovação visual em \`docs/design/\`.
 - **\`build-domain-feature\`:** Encadeia \`reverse-engineering-rdd-ddd\` (se legado sem docs) -> \`ddd-design-docs\` -> \`ddd-development\` / \`safe-refactoring-ddd\` / \`openpencil-to-frontend\` -> \`api-contract-sync\`.
-- **\`verify-quality-gate\`:** Encadeia \`bdd-test-generator\` -> \`pr-architecture-reviewer\` -> \`security-owasp-audit\` -> atualização de \`STATUS.md\` e \`RELEASE-NOTES.md\`.
+- **\`verify-quality-gate\`:** Encadeia \`bdd-test-generator\` -> \`bug-and-vulnerability-scanner\` -> \`pr-architecture-reviewer\` -> \`security-owasp-audit\` -> atualização de \`STATUS.md\` e \`RELEASE-NOTES.md\`.
 
 ---
 
-## Regras Detalhadas por Etapa (16 Skills Atômicas)
+## Regras Detalhadas por Etapa (17 Skills Atômicas)
 
 1. **[Documentação Humana] Validação e Migração (\`docs-audit-and-migration\`):**
    - Sempre que o usuário fornecer documentos humanos (em \`docs/legacy/\` ou pasta indicada) para validar ou converter, execute \`docs-audit-and-migration\`: primeiro audite integridade, clareza e ambiguidades em \`docs/requirements/AUDIT-REPORT.md\` e, após validação, transforme para o padrão RDD + DDD (\`docs/requirements/\` e \`docs/domain/\`).
@@ -724,8 +765,8 @@ Você pode operar via **Orquestradores de Fluxo** (que encadeiam automaticamente
    - Somente após R e D estarem gravados no disco, implemente nas camadas \`domain/\`, \`application/\`, \`interfaces/\` e \`infrastructure/\` respeitando Clean Architecture, Clean Code e a proibição de modelos anêmicos.
    - Para interfaces aprovadas no OpenPencil, use \`openpencil-to-frontend\` mantendo a UI livre de regras de negócio. Para código legado acoplado, use \`safe-refactoring-ddd\`.
 
-9. **[Qualidade & Contratos] Portões de Saída (\`bdd-test-generator\`, \`api-contract-sync\`, \`pr-architecture-reviewer\`, \`security-owasp-audit\`):**
-   - Garanta cobertura de testes para todos os cenários Gherkin (\`bdd-test-generator\`), mantenha \`docs/domain/API-CONTRACTS.md\` atualizado (\`api-contract-sync\`), audite arquitetura (\`pr-architecture-reviewer\`) e segurança (\`security-owasp-audit\`), e atualize \`STATUS.md\` e \`docs/requirements/RELEASE-NOTES.md\` ao concluir.
+9. **[Qualidade, Bugs & Segurança] Portões de Saída (\`bdd-test-generator\`, \`bug-and-vulnerability-scanner\`, \`api-contract-sync\`, \`pr-architecture-reviewer\`, \`security-owasp-audit\`):**
+   - Garanta cobertura de testes para todos os cenários Gherkin (\`bdd-test-generator\`), faça varredura profunda de bugs lógicos, *edge cases* e falhas CWE (\`bug-and-vulnerability-scanner\`), mantenha \`docs/domain/API-CONTRACTS.md\` atualizado (\`api-contract-sync\`), audite arquitetura (\`pr-architecture-reviewer\`) e segurança/configurações (\`security-owasp-audit\`), e atualize \`STATUS.md\` e \`docs/requirements/RELEASE-NOTES.md\` ao concluir.
 `
 );
 
@@ -759,7 +800,7 @@ writeUtf8(
   `# Release Notes
 
 ## [Não Lançado]
-- Estrutura inicial RDD + DDD + OpenPencil (4 Orquestradores de Fluxo + 16 Skills) configurada.
+- Estrutura inicial RDD + DDD + OpenPencil (4 Orquestradores de Fluxo + 17 Skills) configurada.
 `
 );
 
@@ -769,7 +810,7 @@ writeUtf8(
 
 *[English Version](TUTORIAL-PROMPTS.en.md)*
 
-Este documento reúne os prompts padronizados para operar tanto os **4 Orquestradores Automáticos** quanto todas as **16 skills atômicas** do pipeline **RDD (Requirements · Documentation · Development)** combinado com **DDD**, **Clean Architecture**, **Clean Code** e **OpenPencil**.
+Este documento reúne os prompts padronizados para operar tanto os **4 Orquestradores Automáticos** quanto todas as **17 skills atômicas** do pipeline **RDD (Requirements · Documentation · Development)** combinado com **DDD**, **Clean Architecture**, **Clean Code** e **OpenPencil**.
 
 > **Regra de Ouro:** Sempre que mudar de fase grande (ex.: sair da modelagem para a codificação) ou iniciar uma nova User Story, abra uma **sessão limpa** na raiz do projeto para manter o contexto enxuto e evitar alucinações.
 
@@ -786,7 +827,7 @@ Este documento reúne os prompts padronizados para operar tanto os **4 Orquestra
 ### 3. Modelar DDD, Codar e Sincronizar Contratos (\`build-domain-feature\`)
 > Leia \`AGENTS.md\` e execute \`build-domain-feature\` para a \`US-001\`.
 
-### 4. Rodar Testes BDD, Revisão de Arquitetura e Segurança (\`verify-quality-gate\`)
+### 4. Rodar Testes BDD, Caça a Bugs/Vulnerabilidades, Revisão de Arquitetura e Segurança (\`verify-quality-gate\`)
 > Leia \`AGENTS.md\` e execute \`verify-quality-gate\` para a \`US-001\`.
 
 ---
@@ -869,7 +910,10 @@ Coloque os documentos antigos ou escritos pela equipe dentro de \`docs/legacy/\`
 
 ---
 
-## 6. Qualidade, Testes, Contratos, Refatoração e Segurança
+## 6. Qualidade, Bugs, Testes, Contratos, Refatoração e Segurança
+
+### Varredura Profunda de Bugs Lógicos e Vulnerabilidades (\`bug-and-vulnerability-scanner\`)
+> Leia \`AGENTS.md\` e aplique \`bug-and-vulnerability-scanner\` em \`src/\`. Gere o relatório \`docs/requirements/BUG-SECURITY-REPORT.md\` listando bugs lógicos, *edge cases*, *race conditions*, vazamentos de recursos e vulnerabilidades CWE/OWASP por severidade com \`arquivo:linha\`, corrigindo os achados críticos e altos.
 
 ### Gerar Testes Automatizados a partir dos Critérios BDD (\`bdd-test-generator\`)
 > Leia \`AGENTS.md\` e aplique \`bdd-test-generator\` para a \`docs/requirements/US-001-*.md\`. Garanta que cada cenário Gherkin tenha um teste automatizado correspondente com rastreabilidade, rode a suíte até saída \`0\` e apresente a matriz de cobertura.
@@ -883,8 +927,8 @@ Coloque os documentos antigos ou escritos pela equipe dentro de \`docs/legacy/\`
 ### Sincronizar Contratos de API (\`api-contract-sync\`)
 > Leia \`AGENTS.md\` e aplique \`api-contract-sync\`. Inspecione controllers, rotas e DTOs reais em \`src/\`, atualize \`docs/domain/API-CONTRACTS.md\` com exemplos de payload e erros e destaque qualquer breaking change.
 
-### Auditoria de Segurança OWASP (\`security-owasp-audit\`)
-> Leia \`AGENTS.md\` e aplique \`security-owasp-audit\` em \`src/\`. Verifique segredos expostos, validação de entrada nos DTOs, controle de acesso nos Use Cases e vulnerabilidades de injeção, listando achados por severidade com \`arquivo:linha\`.
+### Auditoria de Segurança OWASP & Configurações (\`security-owasp-audit\`)
+> Leia \`AGENTS.md\` e aplique \`security-owasp-audit\` em \`src/\`. Verifique segredos expostos, \`.gitignore\`, validação de entrada nos DTOs, controle de acesso nos Use Cases e vulnerabilidades de injeção, listando achados por severidade com \`arquivo:linha\`.
 
 ---
 
@@ -904,7 +948,7 @@ writeUtf8(
 
 *[Versão em Português](TUTORIAL-PROMPTS.md)*
 
-This document provides standardized prompts to operate both the **4 Flow Orchestrators** and all **16 atomic skills** in the **RDD (Requirements · Documentation · Development)** pipeline combined with **DDD**, **Clean Architecture**, **Clean Code**, and **OpenPencil**.
+This document provides standardized prompts to operate both the **4 Flow Orchestrators** and all **17 atomic skills** in the **RDD (Requirements · Documentation · Development)** pipeline combined with **DDD**, **Clean Architecture**, **Clean Code**, and **OpenPencil**.
 
 > **Golden Rule:** Whenever switching between major phases (e.g., moving from domain modeling to coding) or starting a new User Story, open a **clean session** in the project root to keep the context lean and prevent hallucinations.
 
@@ -921,7 +965,7 @@ This document provides standardized prompts to operate both the **4 Flow Orchest
 ### 3. Model DDD, Implement & Sync Contracts (\`build-domain-feature\`)
 > Read \`AGENTS.md\` and run \`build-domain-feature\` for \`US-001\`.
 
-### 4. Run BDD Tests, Architecture Review & Security Audit (\`verify-quality-gate\`)
+### 4. Run BDD Tests, Bug/Vulnerability Scan, Architecture Review & Security Audit (\`verify-quality-gate\`)
 > Read \`AGENTS.md\` and run \`verify-quality-gate\` for \`US-001\`.
 
 ---
@@ -1004,7 +1048,10 @@ Place legacy or team-written documents inside \`docs/legacy/\`:
 
 ---
 
-## 6. Quality, Testing, Contracts, Refactoring & Security
+## 6. Quality, Bugs, Testing, Contracts, Refactoring & Security
+
+### Deep Bug & Vulnerability Scan (\`bug-and-vulnerability-scanner\`)
+> Read \`AGENTS.md\` and apply \`bug-and-vulnerability-scanner\` on \`src/\`. Generate \`docs/requirements/BUG-SECURITY-REPORT.md\` listing logical bugs, edge cases, race conditions, resource leaks, and CWE/OWASP vulnerabilities by severity with \`file:line\` references, and fix critical/high findings.
 
 ### Generate Automated Tests from BDD Criteria (\`bdd-test-generator\`)
 > Read \`AGENTS.md\` and apply \`bdd-test-generator\` for \`docs/requirements/US-001-*.md\`. Ensure every Gherkin scenario has a matching automated test with traceability comments, run the test suite until exit code \`0\`, and output the coverage matrix.
@@ -1018,8 +1065,8 @@ Place legacy or team-written documents inside \`docs/legacy/\`:
 ### Sync API Contracts (\`api-contract-sync\`)
 > Read \`AGENTS.md\` and apply \`api-contract-sync\`. Inspect real controllers, routes, and DTOs in \`src/\`, update \`docs/domain/API-CONTRACTS.md\` with payload and error examples, and highlight any breaking changes.
 
-### OWASP Security Audit (\`security-owasp-audit\`)
-> Read \`AGENTS.md\` and apply \`security-owasp-audit\` on \`src/\`. Check for exposed secrets, input validation on DTOs, access control in Use Cases, and injection vulnerabilities, listing findings by severity with \`file:line\` references.
+### OWASP Security & Hardening Audit (\`security-owasp-audit\`)
+> Read \`AGENTS.md\` and apply \`security-owasp-audit\` on \`src/\`. Check for exposed secrets, \`.gitignore\`, input validation on DTOs, access control in Use Cases, and injection vulnerabilities, listing findings by severity with \`file:line\` references.
 
 ---
 
@@ -1038,7 +1085,7 @@ writeUtf8(
   `# Status do Projeto
 
 ## Concluído e Validado
-- Bootstrap completo da estrutura RDD + DDD + OpenPencil (4 Orquestradores de Fluxo + 16 Skills em \`.pi/skills/\`, \`docs/legacy/\`, \`docs/meetings/\`, \`docs/requirements/\`, \`docs/design/\`, \`docs/domain/\`, \`docs/TUTORIAL-PROMPTS.md\`, \`docs/TUTORIAL-PROMPTS.en.md\`, \`AGENTS.md\`).
+- Bootstrap completo da estrutura RDD + DDD + OpenPencil (4 Orquestradores de Fluxo + 17 Skills em \`.pi/skills/\`, \`docs/legacy/\`, \`docs/meetings/\`, \`docs/requirements/\`, \`docs/design/\`, \`docs/domain/\`, \`docs/TUTORIAL-PROMPTS.md\`, \`docs/TUTORIAL-PROMPTS.en.md\`, \`AGENTS.md\`).
 
 ## Em Andamento
 - Nenhuma User Story ativa.
@@ -1048,4 +1095,4 @@ writeUtf8(
 `
 );
 
-console.log("[OK] Estrutura completa com 4 Orquestradores + 16 Skills detalhadas, AGENTS.md e guias PT/EN criada em UTF-8 puro.");
+console.log("[OK] Estrutura completa com 4 Orquestradores + 17 Skills detalhadas, AGENTS.md e guias PT/EN criada em UTF-8 puro.");
