@@ -1,14 +1,14 @@
-# Pi RDD + DDD + OpenPencil Kit
+# Agent SDLC Kit
 
 *[English Version](README.en.md)*
 
-Kit de inicialização (*bootstrap*) em **Node.js (UTF-8 puro)** que configura automaticamente um pipeline completo de engenharia de software orientada a **RDD (Requirements · Documentation · Development)**, **DDD (Domain-Driven Design)**, **Clean Architecture**, **Clean Code** e **OpenPencil** para agentes de codificação compatíveis com o padrão **Agent Skills** (`.pi/skills/`).
+Kit de inicialização (*bootstrap*) em **Node.js (UTF-8 puro)** que configura automaticamente uma esteira completa de engenharia de software orientada por agentes de IA, combinando **RDD (Requirements · Documentation · Development)**, **DDD (Domain-Driven Design)**, **Clean Architecture**, **Clean Code**, **OpenPencil** e **Auditoria de Qualidade/Segurança** (`.pi/skills/` + `AGENTS.md`).
 
 ---
 
 ## O que o script faz
 
-Ao executar `bootstrap-rdd-ddd.mjs` na raiz de um projeto, ele cria e inicializa em **UTF-8 puro** (sem dependências externas):
+Ao executar `bootstrap-agent-sdlc.mjs` na raiz de um projeto, ele cria e inicializa em **UTF-8 puro** (sem dependências externas):
 
 ### 1. 4 Orquestradores de Fluxo (`Plan -> Design -> Build -> Verify`)
 Atalhos de alto nível que encadeiam automaticamente todas as etapas no disco:
@@ -61,7 +61,7 @@ Atalhos de alto nível que encadeiam automaticamente todas as etapas no disco:
 ## Pré-requisitos
 
 - **Node.js** `v18+` instalado (utiliza apenas módulos nativos `node:fs` e `node:path`).
-- Um agente de codificação compatível com `AGENTS.md` e `.pi/skills/` (ex.: Pi Coding Agent).
+- Um agente de codificação compatível com `AGENTS.md` e `.pi/skills/` (ex.: Pi Coding Agent, Claude Code, Cursor, DeepSeek Harness).
 - *(Opcional)* **OpenPencil** (app local ou servidor web/MCP) para prototipação visual em `docs/design/`.
 
 ---
@@ -69,20 +69,20 @@ Atalhos de alto nível que encadeiam automaticamente todas as etapas no disco:
 ## Como Instalar e Inicializar em um Projeto
 
 ### Opção 1: Execução direta via arquivo local
-1. Copie `bootstrap-rdd-ddd.mjs` para a raiz do projeto alvo.
+1. Copie `bootstrap-agent-sdlc.mjs` para a raiz do projeto alvo.
 2. Execute no terminal:
    ```bash
-   node bootstrap-rdd-ddd.mjs
+   node bootstrap-agent-sdlc.mjs
    ```
 3. *(Opcional)* Remova o script de instalação após gerar os arquivos:
    ```bash
-   rm bootstrap-rdd-ddd.mjs
+   rm bootstrap-agent-sdlc.mjs
    ```
 
 ### Opção 2: Execução direta via GitHub (`npx`)
-Adicionando um `package.json` na raiz deste repositório com `"bin": { "pi-rdd-ddd-kit": "./bootstrap-rdd-ddd.mjs" }`, você pode inicializar qualquer projeto novo com um único comando:
+Adicionando um `package.json` na raiz deste repositório com `"bin": { "agent-sdlc-kit": "./bootstrap-agent-sdlc.mjs" }`, você pode inicializar qualquer projeto novo com um único comando:
 ```bash
-npx github:<seu-usuario>/pi-rdd-ddd-kit
+npx github:<seu-usuario>/agent-sdlc-kit
 ```
 
 ---
