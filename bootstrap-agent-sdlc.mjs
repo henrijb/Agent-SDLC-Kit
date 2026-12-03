@@ -76,7 +76,7 @@ writeUtf8(
   ".pi/skills/plan-product-backlog/SKILL.md",
   `---
 name: plan-product-backlog
-description: Orquestrador de Produto e PO. Encadeia automaticamente docs-audit-and-migration, meeting-transcript-rdd, rdd-requirements e sprint-planner-scrum para gerar requisitos, User Stories BDD e plano de sprint.
+description: "Orquestrador de Produto e PO. Encadeia automaticamente docs-audit-and-migration, meeting-transcript-rdd, rdd-requirements e sprint-planner-scrum para gerar requisitos, User Stories BDD e plano de sprint."
 ---
 
 # Pipeline Automático: Planejamento de Produto & Backlog (PO)
@@ -104,7 +104,7 @@ writeUtf8(
   ".pi/skills/design-ui-openpencil/SKILL.md",
   `---
 name: design-ui-openpencil
-description: Orquestrador de Design Visual (OpenPencil). Encadeia automaticamente openpencil-wireframe-from-us, openpencil-bdd-visual-audit e openpencil-design-tokens para prototipar e validar telas antes do frontend.
+description: "Orquestrador de Design Visual (OpenPencil). Encadeia automaticamente openpencil-wireframe-from-us, openpencil-bdd-visual-audit e openpencil-design-tokens para prototipar e validar telas antes do frontend."
 ---
 
 # Pipeline Automático: Design Visual & Prototipação (OpenPencil)
@@ -130,7 +130,7 @@ writeUtf8(
   ".pi/skills/build-domain-feature/SKILL.md",
   `---
 name: build-domain-feature
-description: Orquestrador de Engenharia e Domínio. Encadeia automaticamente reverse-engineering-rdd-ddd (se legado), ddd-design-docs, ddd-development/safe-refactoring-ddd, openpencil-to-frontend e api-contract-sync.
+description: "Orquestrador de Engenharia e Domínio. Encadeia automaticamente reverse-engineering-rdd-ddd (se legado), ddd-design-docs, ddd-development/safe-refactoring-ddd, openpencil-to-frontend e api-contract-sync."
 ---
 
 # Pipeline Automático: Modelagem DDD, Implementação & Contratos
@@ -157,7 +157,7 @@ writeUtf8(
   ".pi/skills/verify-quality-gate/SKILL.md",
   `---
 name: verify-quality-gate
-description: Orquestrador de Qualidade, Testes e Segurança. Encadeia automaticamente bdd-test-generator, bug-and-vulnerability-scanner, pr-architecture-reviewer e security-owasp-audit antes de concluir a entrega.
+description: "Orquestrador de Qualidade, Testes e Segurança. Encadeia automaticamente bdd-test-generator, bug-and-vulnerability-scanner, pr-architecture-reviewer e security-owasp-audit antes de concluir a entrega."
 ---
 
 # Pipeline Automático: Portão de Qualidade, Testes & Segurança
@@ -190,7 +190,7 @@ writeUtf8(
   ".pi/skills/docs-audit-and-migration/SKILL.md",
   `---
 name: docs-audit-and-migration
-description: Valida documentação escrita por humanos (quebras, ambiguidades, contradições, clareza e aderência à Linguagem Ubíqua) e converte documentos humanos de docs/legacy/ ou docs/ para o padrão RDD + DDD.
+description: "Valida documentação escrita por humanos (quebras, ambiguidades, contradições, clareza e aderência à Linguagem Ubíqua) e converte documentos humanos de docs/legacy/ ou docs/ para o padrão RDD + DDD."
 ---
 
 # Validação e Transformação de Documentação Humana (RDD + DDD)
@@ -236,7 +236,7 @@ writeUtf8(
   ".pi/skills/meeting-transcript-rdd/SKILL.md",
   `---
 name: meeting-transcript-rdd
-description: Processa transcrições de reuniões em docs/meetings/ para criar novas User Stories ou atualizar User Stories existentes, conectando com reverse-engineering-rdd-ddd, rdd-requirements, ddd-design-docs e ddd-development.
+description: "Processa transcrições de reuniões em docs/meetings/ para criar novas User Stories ou atualizar User Stories existentes, conectando com reverse-engineering-rdd-ddd, rdd-requirements, ddd-design-docs e ddd-development."
 ---
 
 # Processamento de Transcrição de Reunião (RDD + DDD)
@@ -265,7 +265,7 @@ writeUtf8(
   ".pi/skills/rdd-requirements/SKILL.md",
   `---
 name: rdd-requirements
-description: Primeira etapa do RDD. Transforma demandas em User Stories, Regras de Negócio e Critérios de Aceite BDD (Gherkin) para o PO, identificando os termos iniciais do domínio.
+description: "Primeira etapa do RDD. Transforma demandas em User Stories, Regras de Negócio e Critérios de Aceite BDD (Gherkin) para o PO, identificando os termos iniciais do domínio."
 ---
 
 # Fase 1 (RDD): Especificação de Requisitos e Valor de Negócio
@@ -299,7 +299,7 @@ writeUtf8(
   ".pi/skills/sprint-planner-scrum/SKILL.md",
   `---
 name: sprint-planner-scrum
-description: Quebra User Stories aprovadas (docs/requirements/US-*.md) em tarefas técnicas atômicas por camada DDD, mapeia dependências e gera o plano de execução em docs/SPRINT-PLAN.md.
+description: "Quebra User Stories aprovadas (docs/requirements/US-*.md) em tarefas técnicas atômicas por camada DDD, mapeia dependências e gera o plano de execução em docs/SPRINT-PLAN.md."
 ---
 
 # Planejamento Técnico de Sprint (Ponte PO -> Time Dev)
@@ -331,7 +331,7 @@ writeUtf8(
   ".pi/skills/openpencil-wireframe-from-us/SKILL.md",
   `---
 name: openpencil-wireframe-from-us
-description: Gera protótipos e wireframes no OpenPencil (docs/design/US-<numero>-<slug>.op ou via MCP OpenPencil) diretamente a partir das User Stories e da Linguagem Ubíqua.
+description: "Gera protótipos e wireframes no OpenPencil (docs/design/US-<numero>-<slug>.op ou via MCP OpenPencil) diretamente a partir das User Stories e da Linguagem Ubíqua."
 ---
 
 # Prototipação no OpenPencil Orientada ao Domínio
@@ -357,7 +357,7 @@ writeUtf8(
   ".pi/skills/openpencil-bdd-visual-audit/SKILL.md",
   `---
 name: openpencil-bdd-visual-audit
-description: Audita protótipos do OpenPencil (docs/design/*.op) contra os critérios de aceite BDD (Gherkin) das User Stories e a Linguagem Ubíqua antes da implementação.
+description: "Audita protótipos do OpenPencil (docs/design/*.op) contra os critérios de aceite BDD (Gherkin) das User Stories e a Linguagem Ubíqua antes da implementação."
 ---
 
 # Auditoria Visual: OpenPencil vs. Critérios BDD
@@ -380,7 +380,7 @@ writeUtf8(
   ".pi/skills/openpencil-design-tokens/SKILL.md",
   `---
 name: openpencil-design-tokens
-description: Extrai paleta de cores, tipografia, espaçamentos e raios de borda do arquivo base do OpenPencil (docs/design/design-system.op) e sincroniza os design tokens do projeto.
+description: "Extrai paleta de cores, tipografia, espaçamentos e raios de borda do arquivo base do OpenPencil (docs/design/design-system.op) e sincroniza os design tokens do projeto."
 ---
 
 # Sincronização de Design Tokens (OpenPencil -> Código)
@@ -400,7 +400,7 @@ writeUtf8(
   ".pi/skills/openpencil-to-frontend/SKILL.md",
   `---
 name: openpencil-to-frontend
-description: Converte layouts aprovados do OpenPencil (docs/design/) em componentes de frontend limpos, desacoplados do domínio e conectados aos DTOs de docs/domain/API-CONTRACTS.md.
+description: "Converte layouts aprovados do OpenPencil (docs/design/) em componentes de frontend limpos, desacoplados do domínio e conectados aos DTOs de docs/domain/API-CONTRACTS.md."
 ---
 
 # Conversão OpenPencil para Camada de Apresentação Limpa
@@ -429,7 +429,7 @@ writeUtf8(
   ".pi/skills/reverse-engineering-rdd-ddd/SKILL.md",
   `---
 name: reverse-engineering-rdd-ddd
-description: Realiza engenharia reversa de projetos existentes (ancorada 100% no código real) para popular toda a documentação RDD e DDD: Linguagem Ubíqua, Mapa de Contextos, ADRs, User Stories com BDD (Gherkin) para o PO e diagnóstico no STATUS.md.
+description: "Realiza engenharia reversa de projetos existentes (ancorada 100% no código real) para popular toda a documentação RDD e DDD: Linguagem Ubíqua, Mapa de Contextos, ADRs, User Stories com BDD (Gherkin) para o PO e diagnóstico no STATUS.md."
 ---
 
 # Engenharia Reversa Orientada a RDD + DDD
@@ -472,7 +472,7 @@ writeUtf8(
   ".pi/skills/ddd-design-docs/SKILL.md",
   `---
 name: ddd-design-docs
-description: Segunda etapa do RDD combinada com DDD e SDD. Atualiza a Linguagem Ubíqua, define Bounded Contexts, Aggregates, Entities, Value Objects, Domain Events e contratos antes da codificação.
+description: "Segunda etapa do RDD combinada com DDD e SDD. Atualiza a Linguagem Ubíqua, define Bounded Contexts, Aggregates, Entities, Value Objects, Domain Events e contratos antes da codificação."
 ---
 
 # Fase 2 (RDD + DDD + SDD): Modelagem de Domínio e Arquitetura
@@ -504,7 +504,7 @@ writeUtf8(
   ".pi/skills/ddd-development/SKILL.md",
   `---
 name: ddd-development
-description: Terceira etapa do RDD com DDD. Implementa o código respeitando Clean Architecture, Clean Code, Linguagem Ubíqua, Anti-Patterns proibidos e validação automatizada.
+description: "Terceira etapa do RDD com DDD. Implementa o código respeitando Clean Architecture, Clean Code, Linguagem Ubíqua, Anti-Patterns proibidos e validação automatizada."
 ---
 
 # Fase 3 (RDD + DDD): Implementação Tática e Validação
@@ -547,7 +547,7 @@ writeUtf8(
   ".pi/skills/safe-refactoring-ddd/SKILL.md",
   `---
 name: safe-refactoring-ddd
-description: Refatora módulos legados ou dívidas técnicas para Clean Architecture e DDD em passos seguros, protegidos por testes de caracterização antes de alterar a estrutura.
+description: "Refatora módulos legados ou dívidas técnicas para Clean Architecture e DDD em passos seguros, protegidos por testes de caracterização antes de alterar a estrutura."
 ---
 
 # Refatoração Segura Orientada a Domínio (Strangler / Baby Steps)
@@ -574,7 +574,7 @@ writeUtf8(
   ".pi/skills/api-contract-sync/SKILL.md",
   `---
 name: api-contract-sync
-description: Sincroniza os contratos externos da camada interfaces/ (rotas, DTOs, payloads e erros) com a documentação técnica em docs/domain/API-CONTRACTS.md e OpenAPI, alertando sobre breaking changes.
+description: "Sincroniza os contratos externos da camada interfaces/ (rotas, DTOs, payloads e erros) com a documentação técnica em docs/domain/API-CONTRACTS.md e OpenAPI, alertando sobre breaking changes."
 ---
 
 # Sincronização de Contratos de API e Interfaces
@@ -604,7 +604,7 @@ writeUtf8(
   ".pi/skills/bdd-test-generator/SKILL.md",
   `---
 name: bdd-test-generator
-description: Gera e valida testes unitários e de integração diretamente a partir dos cenários BDD (Gherkin) das User Stories em docs/requirements/US-*.md.
+description: "Gera e valida testes unitários e de integração diretamente a partir dos cenários BDD (Gherkin) das User Stories em docs/requirements/US-*.md."
 ---
 
 # Geração de Testes Orientada a Critérios BDD (Gherkin)
@@ -630,7 +630,7 @@ writeUtf8(
   ".pi/skills/bug-and-vulnerability-scanner/SKILL.md",
   `---
 name: bug-and-vulnerability-scanner
-description: Analisa profundamente o código-fonte em busca de bugs lógicos, edge cases, condições de corrida, vazamentos de recursos, falhas de tratamento de erro e vulnerabilidades de segurança (CWE/OWASP).
+description: "Analisa profundamente o código-fonte em busca de bugs lógicos, edge cases, condições de corrida, vazamentos de recursos, falhas de tratamento de erro e vulnerabilidades de segurança (CWE/OWASP)."
 ---
 
 # Auditoria Profunda de Bugs e Vulnerabilidades
@@ -667,7 +667,7 @@ writeUtf8(
   ".pi/skills/pr-architecture-reviewer/SKILL.md",
   `---
 name: pr-architecture-reviewer
-description: Audita alterações de código (git diff ou arquivos alvo) contra Clean Architecture, DDD, Clean Code e Linguagem Ubíqua sem editar arquivos, emitindo parecer técnico objetivo.
+description: "Audita alterações de código (git diff ou arquivos alvo) contra Clean Architecture, DDD, Clean Code e Linguagem Ubíqua sem editar arquivos, emitindo parecer técnico objetivo."
 ---
 
 # Revisão Arquitetural e Auditoria de Diff (Somente Leitura)
@@ -693,7 +693,7 @@ writeUtf8(
   ".pi/skills/security-owasp-audit/SKILL.md",
   `---
 name: security-owasp-audit
-description: Realiza auditoria de segurança (OWASP Top 10, segredos expostos, validação de entrada, controle de acesso e configurações) no código-fonte e registra achados e correções.
+description: "Realiza auditoria de segurança (OWASP Top 10, segredos expostos, validação de entrada, controle de acesso e configurações) no código-fonte e registra achados e correções."
 ---
 
 # Auditoria de Segurança e Hardening
@@ -722,7 +722,7 @@ Inspecione o repositório real no disco verificando os seguintes vetores crític
 // ============================================================================
 writeUtf8(
   "AGENTS.md",
-  `# Diretrizes Mestre: RDD + DDD + Clean Architecture + Clean Code + OpenPencil
+  `# Diretrizes Mestre: Agent SDLC Kit (RDD + DDD + Clean Architecture + OpenPencil)
 
 Você é um Engenheiro de Software Sênior e Arquiteto de Sistemas. Todo desenvolvimento, design e documentação neste repositório segue estritamente o pipeline **RDD (Requirements -> Documentation -> Development)** ancorado no disco.
 
@@ -800,13 +800,13 @@ writeUtf8(
   `# Release Notes
 
 ## [Não Lançado]
-- Estrutura inicial RDD + DDD + OpenPencil (4 Orquestradores de Fluxo + 17 Skills) configurada.
+- Estrutura inicial Agent SDLC Kit (4 Orquestradores de Fluxo + 17 Skills) configurada.
 `
 );
 
 writeUtf8(
   "docs/TUTORIAL-PROMPTS.md",
-  `# Guia de Prompts: Fluxo RDD + DDD + Clean Architecture + OpenPencil
+  `# Guia de Prompts: Agent SDLC Kit (RDD + DDD + Clean Architecture + OpenPencil)
 
 *[English Version](TUTORIAL-PROMPTS.en.md)*
 
@@ -944,7 +944,7 @@ Coloque os documentos antigos ou escritos pela equipe dentro de \`docs/legacy/\`
 
 writeUtf8(
   "docs/TUTORIAL-PROMPTS.en.md",
-  `# Prompt Guide: RDD + DDD + Clean Architecture + OpenPencil Workflow
+  `# Prompt Guide: Agent SDLC Kit (RDD + DDD + Clean Architecture + OpenPencil)
 
 *[Versão em Português](TUTORIAL-PROMPTS.md)*
 
@@ -1085,7 +1085,7 @@ writeUtf8(
   `# Status do Projeto
 
 ## Concluído e Validado
-- Bootstrap completo da estrutura RDD + DDD + OpenPencil (4 Orquestradores de Fluxo + 17 Skills em \`.pi/skills/\`, \`docs/legacy/\`, \`docs/meetings/\`, \`docs/requirements/\`, \`docs/design/\`, \`docs/domain/\`, \`docs/TUTORIAL-PROMPTS.md\`, \`docs/TUTORIAL-PROMPTS.en.md\`, \`AGENTS.md\`).
+- Bootstrap completo da estrutura **Agent SDLC Kit** (4 Orquestradores de Fluxo + 17 Skills em \`.pi/skills/\`, \`docs/legacy/\`, \`docs/meetings/\`, \`docs/requirements/\`, \`docs/design/\`, \`docs/domain/\`, \`docs/TUTORIAL-PROMPTS.md\`, \`docs/TUTORIAL-PROMPTS.en.md\`, \`AGENTS.md\`).
 
 ## Em Andamento
 - Nenhuma User Story ativa.
@@ -1095,4 +1095,4 @@ writeUtf8(
 `
 );
 
-console.log("[OK] Estrutura completa com 4 Orquestradores + 17 Skills detalhadas, AGENTS.md e guias PT/EN criada em UTF-8 puro.");
+console.log("[OK] Agent SDLC Kit (4 Orquestradores + 17 Skills detalhadas, AGENTS.md e guias PT/EN) criado em UTF-8 puro.");
