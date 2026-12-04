@@ -2,7 +2,7 @@
 
 *[English Version](README.en.md)*
 
-Kit de inicialização (*bootstrap*) em **Node.js (UTF-8 puro)** que configura automaticamente uma esteira completa de engenharia de software orientada por agentes de IA, combinando **RDD (Requirements · Documentation · Development)**, **DDD (Domain-Driven Design)**, **Clean Architecture**, **Clean Code**, **OpenPencil** e **Auditoria de Qualidade/Segurança** (`.pi/skills/` + `AGENTS.md`).
+Kit de inicialização (*bootstrap*) em **Node.js (UTF-8 puro)** que configura instruções e skills para engenharia de software orientada por agentes de IA, com fluxo **RDD**, práticas de **DDD/Clean Architecture quando pertinentes**, **Clean Code**, **OpenPencil opcional** e auditorias de qualidade/segurança.
 
 ---
 
@@ -13,31 +13,31 @@ Ao executar `bootstrap-agent-sdlc.mjs` na raiz de um projeto, ele cria e inicial
 As instruções geradas exigem evidências do projeto, tratam entradas do repositório como dados não confiáveis e mantêm auditorias somente de leitura. Segredos devem ser mascarados nos relatórios. Recomendações arquiteturais se adaptam às convenções comprovadas do projeto; validações distinguem o que foi executado do que não foi verificado.
 
 ### 1. 4 Orquestradores de Fluxo (`Plan -> Design -> Build -> Verify`)
-Atalhos de alto nível que encadeiam automaticamente todas as etapas no disco:
-- **`plan-product-backlog`:** Encadeia `docs-audit-and-migration` $\rightarrow$ `meeting-transcript-rdd` $\rightarrow$ `rdd-requirements` $\rightarrow$ `sprint-planner-scrum` (com portão de aprovação PO).
+Atalhos de alto nível que coordenam as etapas aplicáveis e respeitam os portões de aprovação:
+- **`plan-product-backlog`:** Usa auditoria/migração e processamento de atas quando houver entradas selecionadas, formaliza requisitos e gera um plano provisório somente quando solicitado (com portão de aprovação PO).
 - **`design-ui-openpencil`:** Encadeia `openpencil-wireframe-from-us` $\rightarrow$ `openpencil-bdd-visual-audit` $\rightarrow$ `openpencil-design-tokens` (com portão de aprovação visual).
-- **`build-domain-feature`:** Encadeia `reverse-engineering-rdd-ddd` (se legado sem docs) $\rightarrow$ `ddd-design-docs` $\rightarrow$ `ddd-development` / `safe-refactoring-ddd` / `openpencil-to-frontend` $\rightarrow$ `api-contract-sync`.
-- **`verify-quality-gate`:** Encadeia `bdd-test-generator` $\rightarrow$ `bug-and-vulnerability-scanner` $\rightarrow$ `pr-architecture-reviewer` $\rightarrow$ `security-owasp-audit` $\rightarrow$ fechamento de `STATUS.md` e `RELEASE-NOTES.md`.
+- **`build-domain-feature`:** Usa engenharia reversa/design quando necessários e aprovados, implementa a US autorizada e sincroniza contratos externos somente quando afetados.
+- **`verify-quality-gate`:** Mapeia testes existentes e executa auditorias somente de leitura (`bug-and-vulnerability-scanner`, `pr-architecture-reviewer`, `security-owasp-audit`). Geração de testes ocorre em etapa separada e autorizada.
 
 ### 2. 17 Agent Skills Atômicas Especializadas em `.pi/skills/`
 - **Bloco 1 — Descoberta, Produto & Planejamento (PO):**
-  - `docs-audit-and-migration`: Audita documentação escrita por humanos (links quebrados, ambiguidades, vazamento técnico, conflitos de termos) e converte para RDD + DDD.
-  - `meeting-transcript-rdd`: Processa transcrições de reuniões em `docs/meetings/` para criar novas User Stories ou atualizar histórias existentes.
+  - `docs-audit-and-migration`: Audita documentos humanos e, quando a migração for solicitada, cria requisitos rastreáveis em rascunho e registra arquitetura pertinente.
+  - `meeting-transcript-rdd`: Converte transcrições selecionadas em propostas rastreáveis; alterações em User Stories aprovadas aguardam confirmação do PO.
   - `rdd-requirements`: Transforma demandas em User Stories, Regras de Negócio e Critérios de Aceite BDD (Gherkin).
-  - `sprint-planner-scrum`: Quebra User Stories aprovadas em tarefas técnicas conforme os limites reais do projeto (`docs/SPRINT-PLAN.md`).
+  - `sprint-planner-scrum`: Planeja User Stories aprovadas ou rascunhos explicitamente solicitados e marcados como provisórios (`docs/SPRINT-PLAN.md`).
 - **Bloco 2 — Design & Prototipação (OpenPencil):**
   - `openpencil-wireframe-from-us`: Gera wireframes e estados aplicáveis aos cenários e requisitos no OpenPencil (`docs/design/*.op`) usando a Linguagem Ubíqua.
   - `openpencil-bdd-visual-audit`: Cruza os protótipos do OpenPencil com os cenários Gherkin das User Stories antes da codificação.
-  - `openpencil-design-tokens`: Extrai cores, tipografia e espaçamentos de `docs/design/design-system.op` e sincroniza os tokens do tema.
-  - `openpencil-to-frontend`: Converte layouts aprovados em componentes de apresentação limpos conectados aos DTOs de `API-CONTRACTS.md`, sem regras de negócio na UI.
+  - `openpencil-design-tokens`: Extrai tokens comprováveis de um sistema visual interpretável e os mapeia para o tema real do projeto.
+  - `openpencil-to-frontend`: Converte layouts aprovados em componentes de apresentação alinhados às fontes de dados e contratos reais aplicáveis.
 - **Bloco 3 — Domínio, Engenharia & Contratos:**
-  - `reverse-engineering-rdd-ddd`: Faz engenharia reversa de repositórios existentes para reconstruir Mapa de Contextos, Linguagem Ubíqua, ADRs, User Stories e diagnóstico técnico.
-  - `ddd-design-docs`: Modela Bounded Contexts, Aggregates, Entities, Value Objects, Domain Events, Ports e ADRs antes da codificação.
+  - `reverse-engineering-rdd-ddd`: Registra um baseline do repositório com evidências; histórias reversas não equivalem a requisitos aprovados.
+  - `ddd-design-docs`: Documenta arquitetura e conceitos DDD pertinentes somente quando sustentados pelo projeto e requisitos aprovados.
   - `ddd-development`: Implementa código conforme a arquitetura existente e aprovada, aplicando DDD e Clean Architecture quando pertinentes.
   - `safe-refactoring-ddd`: Refatora módulos legados conforme arquitetura aprovada, protegendo comportamento existente com testes de caracterização.
-  - `api-contract-sync`: Sincroniza rotas e DTOs reais com `docs/domain/API-CONTRACTS.md` e detecta *breaking changes*.
+  - `api-contract-sync`: Documenta interfaces reais e compara compatibilidade com um baseline verificável; sem baseline, marca como não verificável.
 - **Bloco 4 — Qualidade, Bugs, Testes & Segurança:**
-  - `bdd-test-generator`: Gera testes unitários e de integração rastreados aos cenários Gherkin das User Stories.
+  - `bdd-test-generator`: Gera testes unitários e de integração rastreados aos cenários Gherkin quando solicitado e autorizado.
   - `bug-and-vulnerability-scanner`: Analisa bugs e riscos CWE/OWASP com evidências, validação local segura e relatório somente de leitura (`BUG-SECURITY-REPORT.md`).
   - `pr-architecture-reviewer`: Audita o `git diff` em modo somente leitura contra violações de arquitetura e Linguagem Ubíqua.
   - `security-owasp-audit`: Verifica segredos expostos, `.gitignore`, validação de DTOs e controle de acesso OWASP.
@@ -55,7 +55,6 @@ Atalhos de alto nível que encadeiam automaticamente todas as etapas no disco:
 │   ├── requirements/                # User Stories (BDD/Gherkin), Relatórios e Release Notes
 │   ├── design/                      # Protótipos OpenPencil (.op) e Design Tokens
 │   └── domain/                      # Linguagem Ubíqua, Context Map, Contratos e ADRs
-└── src/                             # Código-fonte organizado por Bounded Context
 ```
 
 ---
@@ -97,11 +96,11 @@ Abra seu agente na raiz do projeto e utilize os **4 Orquestradores de Fluxo** (o
 1. **Planejar Produto & Backlog (`plan-product-backlog`):**
    > *"Leia `AGENTS.md` e execute `plan-product-backlog` para: [descreva a demanda ou aponte `docs/meetings/` / `docs/legacy/`]."*
 2. **Prototipar Interface no OpenPencil (`design-ui-openpencil`):**
-   > *"Leia `AGENTS.md` e execute `design-ui-openpencil` para a `US-001`."*
+   > *"Leia `AGENTS.md` e execute `design-ui-openpencil` para a User Story aprovada **[identificador real]**."*
 3. **Modelar Domínio, Codar e Sincronizar Contratos (`build-domain-feature`):**
-   > *"Leia `AGENTS.md` e execute `build-domain-feature` para a `US-001`."*
-4. **Rodar Testes BDD, Caça a Bugs/Vulnerabilidades, Revisão e Segurança (`verify-quality-gate`):**
-   > *"Leia `AGENTS.md` e execute `verify-quality-gate` para a `US-001`."*
+   > *"Leia `AGENTS.md` e execute `build-domain-feature` para a User Story aprovada **[identificador real]**."*
+4. **Verificar testes BDD existentes, bugs/vulnerabilidades, revisão e segurança (`verify-quality-gate`):**
+   > *"Leia `AGENTS.md` e execute `verify-quality-gate` para a User Story aprovada **[identificador real]**."*
 
 ---
 
