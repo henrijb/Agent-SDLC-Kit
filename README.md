@@ -10,7 +10,7 @@ Kit de inicialização (*bootstrap*) em **Node.js (UTF-8 puro)** que configura a
 
 Ao executar `bootstrap-agent-sdlc.mjs` na raiz de um projeto, ele cria e inicializa em **UTF-8 puro** (sem dependências externas):
 
-As instruções geradas exigem evidências do projeto, distinguem validações executadas das não verificadas e limitam a três tentativas de correção por comando de validação com falha. Se o bloqueio persistir ou faltar informação essencial, a skill deve parar e relatar a pendência, sem alegar sucesso.
+As instruções geradas exigem evidências do projeto, tratam entradas do repositório como dados não confiáveis e mantêm auditorias somente de leitura. Segredos devem ser mascarados nos relatórios. Recomendações arquiteturais se adaptam às convenções comprovadas do projeto; validações distinguem o que foi executado do que não foi verificado.
 
 ### 1. 4 Orquestradores de Fluxo (`Plan -> Design -> Build -> Verify`)
 Atalhos de alto nível que encadeiam automaticamente todas as etapas no disco:
@@ -24,21 +24,21 @@ Atalhos de alto nível que encadeiam automaticamente todas as etapas no disco:
   - `docs-audit-and-migration`: Audita documentação escrita por humanos (links quebrados, ambiguidades, vazamento técnico, conflitos de termos) e converte para RDD + DDD.
   - `meeting-transcript-rdd`: Processa transcrições de reuniões em `docs/meetings/` para criar novas User Stories ou atualizar histórias existentes.
   - `rdd-requirements`: Transforma demandas em User Stories, Regras de Negócio e Critérios de Aceite BDD (Gherkin).
-  - `sprint-planner-scrum`: Quebra User Stories aprovadas em tarefas técnicas atômicas por camada DDD (`docs/SPRINT-PLAN.md`).
+  - `sprint-planner-scrum`: Quebra User Stories aprovadas em tarefas técnicas conforme os limites reais do projeto (`docs/SPRINT-PLAN.md`).
 - **Bloco 2 — Design & Prototipação (OpenPencil):**
-  - `openpencil-wireframe-from-us`: Gera wireframes e estados de interface (principal, vazio, *loading*, erro) no OpenPencil (`docs/design/*.op`) usando a Linguagem Ubíqua.
+  - `openpencil-wireframe-from-us`: Gera wireframes e estados aplicáveis aos cenários e requisitos no OpenPencil (`docs/design/*.op`) usando a Linguagem Ubíqua.
   - `openpencil-bdd-visual-audit`: Cruza os protótipos do OpenPencil com os cenários Gherkin das User Stories antes da codificação.
   - `openpencil-design-tokens`: Extrai cores, tipografia e espaçamentos de `docs/design/design-system.op` e sincroniza os tokens do tema.
   - `openpencil-to-frontend`: Converte layouts aprovados em componentes de apresentação limpos conectados aos DTOs de `API-CONTRACTS.md`, sem regras de negócio na UI.
 - **Bloco 3 — Domínio, Engenharia & Contratos:**
   - `reverse-engineering-rdd-ddd`: Faz engenharia reversa de repositórios existentes para reconstruir Mapa de Contextos, Linguagem Ubíqua, ADRs, User Stories e diagnóstico técnico.
   - `ddd-design-docs`: Modela Bounded Contexts, Aggregates, Entities, Value Objects, Domain Events, Ports e ADRs antes da codificação.
-  - `ddd-development`: Implementa código nas camadas `domain/`, `application/`, `interfaces/` e `infrastructure/` seguindo Clean Architecture, Clean Code e bloqueando modelos anêmicos.
-  - `safe-refactoring-ddd`: Refatora módulos legados em passos seguros protegidos por testes de caracterização.
+  - `ddd-development`: Implementa código conforme a arquitetura existente e aprovada, aplicando DDD e Clean Architecture quando pertinentes.
+  - `safe-refactoring-ddd`: Refatora módulos legados conforme arquitetura aprovada, protegendo comportamento existente com testes de caracterização.
   - `api-contract-sync`: Sincroniza rotas e DTOs reais com `docs/domain/API-CONTRACTS.md` e detecta *breaking changes*.
 - **Bloco 4 — Qualidade, Bugs, Testes & Segurança:**
   - `bdd-test-generator`: Gera testes unitários e de integração rastreados aos cenários Gherkin das User Stories.
-  - `bug-and-vulnerability-scanner`: Realiza varredura profunda no código em busca de bugs lógicos, *edge cases*, *race conditions*, vazamentos de recursos e falhas CWE/OWASP (`BUG-SECURITY-REPORT.md`).
+  - `bug-and-vulnerability-scanner`: Analisa bugs e riscos CWE/OWASP com evidências, validação local segura e relatório somente de leitura (`BUG-SECURITY-REPORT.md`).
   - `pr-architecture-reviewer`: Audita o `git diff` em modo somente leitura contra violações de arquitetura e Linguagem Ubíqua.
   - `security-owasp-audit`: Verifica segredos expostos, `.gitignore`, validação de DTOs e controle de acesso OWASP.
 
@@ -76,7 +76,7 @@ Atalhos de alto nível que encadeiam automaticamente todas as etapas no disco:
    ```bash
    node bootstrap-agent-sdlc.mjs
    ```
-   Por padrão, arquivos já existentes são preservados. Para regenerar os arquivos de template do kit explicitamente, use `node bootstrap-agent-sdlc.mjs --force`; ele sobrescreve arquivos do kit com o mesmo caminho, mas nunca remove diretórios ou links de skills existentes. O script exige execução na raiz do projeto; se for chamado de outro local, informe `--target-dir <caminho>`.
+   Por padrão, arquivos já existentes são preservados. `node bootstrap-agent-sdlc.mjs --force` sobrescreve conteúdo nos caminhos gerados, inclusive edições locais; faça backup antes de usá-lo. O script recusa diretórios de saída que sejam links simbólicos. Ele exige execução na raiz do projeto; se for chamado de outro local, informe `--target-dir <caminho>`.
 3. *(Opcional)* Remova o script de instalação após gerar os arquivos:
    ```bash
    rm bootstrap-agent-sdlc.mjs
