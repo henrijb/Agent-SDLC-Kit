@@ -89,6 +89,18 @@ npx github:<your-username>/agent-sdlc-kit --target-dir .
 
 ---
 
+## Bootstrap Regression Tests
+
+Run the local suite with Node.js 18 or later:
+
+```bash
+node --test tests/bootstrap-agent-sdlc.test.mjs
+```
+
+The tests use only built-in modules and temporary directories. They do not call LLMs, access the network, or measure the semantic quality of generated responses.
+
+---
+
 ## Usage
 
 Open your coding agent at the project root and invoke the **4 Flow Orchestrators** (detailed and granular prompts are available in `docs/TUTORIAL-PROMPTS.en.md` and `docs/TUTORIAL-PROMPTS.md`):

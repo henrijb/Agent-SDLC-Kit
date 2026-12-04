@@ -89,6 +89,18 @@ npx github:<seu-usuario>/agent-sdlc-kit --target-dir .
 
 ---
 
+## Testes de Regressão do Bootstrap
+
+Execute a suíte local com Node.js 18 ou superior:
+
+```bash
+node --test tests/bootstrap-agent-sdlc.test.mjs
+```
+
+Os testes usam apenas módulos nativos e diretórios temporários. Não chamam LLMs, não acessam a rede e não medem a qualidade semântica das respostas geradas.
+
+---
+
 ## Como Utilizar
 
 Abra seu agente na raiz do projeto e utilize os **4 Orquestradores de Fluxo** (os prompts detalhados e granulares estão em `docs/TUTORIAL-PROMPTS.md` e `docs/TUTORIAL-PROMPTS.en.md`):
