@@ -10,6 +10,8 @@ A zero-dependency **Node.js (pure UTF-8)** bootstrap kit that automatically sets
 
 Running `bootstrap-agent-sdlc.mjs` at the root of any repository initializes the following structure in **pure UTF-8**:
 
+Generated instructions require project evidence, distinguish executed validations from unverified ones, and limit fixes to three attempts per failing validation command. If the blocker persists or essential information is missing, the skill must stop and report it without claiming success.
+
 ### 1. 4 Flow Orchestrators (`Plan -> Design -> Build -> Verify`)
 High-level workflow shortcuts that automatically chain stages on disk:
 - **`plan-product-backlog`:** Chains `docs-audit-and-migration` $\rightarrow$ `meeting-transcript-rdd` $\rightarrow$ `rdd-requirements` $\rightarrow$ `sprint-planner-scrum` (with a PO approval gate).
@@ -74,6 +76,7 @@ High-level workflow shortcuts that automatically chain stages on disk:
    ```bash
    node bootstrap-agent-sdlc.mjs
    ```
+   Existing files are preserved by default. To explicitly regenerate the kit's template files, run `node bootstrap-agent-sdlc.mjs --force`; it overwrites kit files at matching paths but never removes existing skill links or directories. The script must run at the project root; when invoked elsewhere, specify `--target-dir <path>`.
 3. *(Optional)* Remove the bootstrap script afterward:
    ```bash
    rm bootstrap-agent-sdlc.mjs
@@ -82,7 +85,7 @@ High-level workflow shortcuts that automatically chain stages on disk:
 ### Option 2: Direct Execution via GitHub (`npx`)
 By adding a minimal `package.json` at the root of this repository with `"bin": { "agent-sdlc-kit": "./bootstrap-agent-sdlc.mjs" }`, you can bootstrap any new project with a single command:
 ```bash
-npx github:<your-username>/agent-sdlc-kit
+npx github:<your-username>/agent-sdlc-kit --target-dir .
 ```
 
 ---

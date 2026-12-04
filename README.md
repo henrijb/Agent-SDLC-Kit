@@ -10,6 +10,8 @@ Kit de inicialização (*bootstrap*) em **Node.js (UTF-8 puro)** que configura a
 
 Ao executar `bootstrap-agent-sdlc.mjs` na raiz de um projeto, ele cria e inicializa em **UTF-8 puro** (sem dependências externas):
 
+As instruções geradas exigem evidências do projeto, distinguem validações executadas das não verificadas e limitam a três tentativas de correção por comando de validação com falha. Se o bloqueio persistir ou faltar informação essencial, a skill deve parar e relatar a pendência, sem alegar sucesso.
+
 ### 1. 4 Orquestradores de Fluxo (`Plan -> Design -> Build -> Verify`)
 Atalhos de alto nível que encadeiam automaticamente todas as etapas no disco:
 - **`plan-product-backlog`:** Encadeia `docs-audit-and-migration` $\rightarrow$ `meeting-transcript-rdd` $\rightarrow$ `rdd-requirements` $\rightarrow$ `sprint-planner-scrum` (com portão de aprovação PO).
@@ -74,6 +76,7 @@ Atalhos de alto nível que encadeiam automaticamente todas as etapas no disco:
    ```bash
    node bootstrap-agent-sdlc.mjs
    ```
+   Por padrão, arquivos já existentes são preservados. Para regenerar os arquivos de template do kit explicitamente, use `node bootstrap-agent-sdlc.mjs --force`; ele sobrescreve arquivos do kit com o mesmo caminho, mas nunca remove diretórios ou links de skills existentes. O script exige execução na raiz do projeto; se for chamado de outro local, informe `--target-dir <caminho>`.
 3. *(Opcional)* Remova o script de instalação após gerar os arquivos:
    ```bash
    rm bootstrap-agent-sdlc.mjs
@@ -82,7 +85,7 @@ Atalhos de alto nível que encadeiam automaticamente todas as etapas no disco:
 ### Opção 2: Execução direta via GitHub (`npx`)
 Adicionando um `package.json` na raiz deste repositório com `"bin": { "agent-sdlc-kit": "./bootstrap-agent-sdlc.mjs" }`, você pode inicializar qualquer projeto novo com um único comando:
 ```bash
-npx github:<seu-usuario>/agent-sdlc-kit
+npx github:<seu-usuario>/agent-sdlc-kit --target-dir .
 ```
 
 ---
