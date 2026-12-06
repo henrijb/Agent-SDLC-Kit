@@ -1011,13 +1011,15 @@ Inspecione o alvo autorizado, identificando linguagem, fronteiras externas, dado
 // ============================================================================
 writeUtf8(
   "AGENTS.md",
-  `# Diretrizes Mestre: Agent SDLC Kit (RDD + Arquitetura Adaptativa)
+  `/no_think
+
+# Diretrizes Mestre: Agent SDLC Kit (RDD + Arquitetura Adaptativa)
 
 ## Regras de Execução (Tool Use)
 - Caminhos (\`docs/\`, \`src/\`, \`main/\`, \`components/\`, \`.pi/\`) são relativos à raiz do workspace (\`cwd\`), sempre com \`/\`.
 - **Nunca use wildcard (\`*\`) no \`read\`:** Liste arquivos antes com ferramentas de busca/listagem.
 - **Leitura paginada obrigatória (máx. 120 linhas):** Nunca leia arquivos inteiros com \`read\` sem \`limit\`. Use sempre \`offset\` e \`limit\` em blocos de até 120 linhas (ex.: \`offset: 1, limit: 120\`, depois \`offset: 121, limit: 120\`).
-- **Skills são manuais Markdown (\`SKILL.md\`), nunca scripts:** Não execute \`.pi/skills/...\` via \`bash\`.
+- **Skills são manuais Markdown (\`SKILL.md\`), nunca scripts:** Leia \`.pi/skills/<nome>/SKILL.md\` e execute os passos; nunca rode \`.pi/skills/...\` via \`bash\`.
 - **Sem arquivos fictícios:** Baseie-se apenas em código e saídas reais; se faltar informação crítica, pare e pergunte.
 
 ## Orquestradores e Skills
@@ -1150,135 +1152,128 @@ writeUtf8(
 
 *[English Version](TUTORIAL-PROMPTS.en.md)*
 
-Este documento reúne os prompts padronizados para operar tanto os **4 Orquestradores Automáticos** quanto todas as **17 skills atômicas** do pipeline **RDD (Requirements · Documentation · Development)** combinado com **DDD**, **Clean Architecture**, **Clean Code** e **OpenPencil**.
-
-> **Boa prática:** Uma sessão limpa ao mudar de fase pode reduzir contexto irrelevante, mas não garante precisão. Continue validando afirmações contra arquivos, requisitos aprovados e resultados observáveis.
+Todos os prompts abaixo usam ação direta sobre \`.pi/skills/<skill>/SKILL.md\` e finalizam com \`/no_think\` para execução imediata sem divagação. As regras de leitura paginada (120 linhas) e evidência já estão embutidas nas skills e em \`AGENTS.md\`.
 
 ---
 
-## 0. Modo Rápido — Orquestradores Automáticos (1 Comando por Etapa)
+## 0. Modo Rápido — Orquestradores Automáticos
 
 ### 1. Planejar Produto, Atas, Docs Legados & Backlog (\`plan-product-backlog\`)
-> Leia \`AGENTS.md\` e execute \`plan-product-backlog\` para: **[descreva a demanda ou aponte \`docs/meetings/\` / \`docs/legacy/\`]**.
+> Leia \`.pi/skills/plan-product-backlog/SKILL.md\` e execute para: **[descreva a demanda ou aponte \`docs/meetings/\` / \`docs/legacy/\`]**. /no_think
 
 ### 2. Criar e Auditar Telas no OpenPencil (\`design-ui-openpencil\`)
-> Leia \`AGENTS.md\` e execute \`design-ui-openpencil\` para a User Story aprovada **[identificador real]**.
+> Leia \`.pi/skills/design-ui-openpencil/SKILL.md\` e execute para a US aprovada **[identificador real]**. /no_think
 
-### 3. Modelar DDD, Codar e Sincronizar Contratos (\`build-domain-feature\`)
-> Leia \`AGENTS.md\` e execute \`build-domain-feature\` para a User Story aprovada **[identificador real]**.
+### 3. Modelar, Codar e Sincronizar Contratos (\`build-domain-feature\`)
+> Leia \`.pi/skills/build-domain-feature/SKILL.md\` e execute para a US aprovada **[identificador real]**. /no_think
 
-### 4. Verificar testes BDD existentes, bugs/vulnerabilidades, arquitetura e segurança (\`verify-quality-gate\`)
-> Leia \`AGENTS.md\` e execute \`verify-quality-gate\` para a User Story aprovada **[identificador real]**.
+### 4. Portão de Qualidade, Bugs e Segurança (\`verify-quality-gate\`)
+> Leia \`.pi/skills/verify-quality-gate/SKILL.md\` e execute para a US aprovada **[identificador real]**. /no_think
 
 ---
 
 ## 1. Projeto Novo (Começando do Zero — Passo a Passo Granular)
 
 ### Passo 1A — Fase [R]: Especificar Requisito e Critérios BDD (\`rdd-requirements\`)
-> Leia \`AGENTS.md\` e aplique a skill \`rdd-requirements\`. Quero criar a funcionalidade: **[descreva a demanda em linguagem de negócio]**. Formalize a User Story, as regras de negócio e os cenários BDD (Gherkin) em \`docs/requirements/\`, extraia os termos candidatos para a Linguagem Ubíqua e **pare para minha revisão** antes de avançar.
+> Leia \`.pi/skills/rdd-requirements/SKILL.md\` e especifique a demanda: **[descreva a demanda em linguagem de negócio]**. Grave a US em \`docs/requirements/\`, extraia termos para \`docs/domain/UBIQUITOUS-LANGUAGE.md\` e pare para revisão. /no_think
 
 ### Passo 1B — Fase [D1]: Modelar Domínio, SDD e Contratos (\`ddd-design-docs\`)
-> Requisitos aprovados. Aplique \`ddd-design-docs\` conforme a arquitetura realmente adotada. Atualize somente os documentos e conceitos pertinentes, sem introduzir DDD, camadas ou artefatos não justificados. Se a mudança criar/alterar contrato público ou limite arquitetural, **pare e peça confirmação antes de codar**.
+> Requisitos aprovados. Leia \`.pi/skills/ddd-design-docs/SKILL.md\` e atualize apenas a documentação arquitetural pertinente ao projeto. Pare antes de codar se alterar contrato público ou limite estrutural. /no_think
 
-### Passo 1C — Quebrar Sprint em Tarefas Técnicas (\`sprint-planner-scrum\`) *(Opcional para USs grandes)*
-> Leia \`AGENTS.md\` e aplique \`sprint-planner-scrum\` nas User Stories aprovadas em \`docs/requirements/\`. Gere o plano de execução conforme os limites reais do projeto e o diagrama de dependências em \`docs/SPRINT-PLAN.md\`.
+### Passo 1C — Quebrar Sprint em Tarefas Técnicas (\`sprint-planner-scrum\`) *(Opcional)*
+> Leia \`.pi/skills/sprint-planner-scrum/SKILL.md\` e gere \`docs/SPRINT-PLAN.md\` para as USs aprovadas em \`docs/requirements/\`. /no_think
 
 ### Passo 1D — Fase [D2]: Implementar e Validar (\`ddd-development\`)
-*(Envie em uma sessão limpa após aprovar o modelo de domínio)*
-> Leia \`AGENTS.md\`, selecione a User Story aprovada pelo identificador exato e leia os arquivos de domínio relevantes. Aplique a skill \`ddd-development\` sem presumir requisitos, assinaturas ou dependências. Execute os testes e validações disponíveis, seguindo o limite de tentativas definido em \`AGENTS.md\`; informe comandos, resultados e bloqueios e atualize \`STATUS.md\` e \`docs/requirements/RELEASE-NOTES.md\`.
+> Leia \`.pi/skills/ddd-development/SKILL.md\` e implemente a US aprovada **[identificador real]**. Execute as validações disponíveis e atualize \`STATUS.md\` e \`docs/requirements/RELEASE-NOTES.md\`. /no_think
 
 ---
 
 ## 2. Design Visual e Prototipação com OpenPencil (\`docs/design/\`)
 
 ### Passo 2A — Gerar Wireframes a partir da User Story (\`openpencil-wireframe-from-us\`)
-> Leia \`AGENTS.md\`, liste os arquivos reais em \`docs/requirements/\` e abra o caminho exato da User Story aprovada **[identificador real]**. Se não houver correspondência única, pare e peça seleção. Leia a Linguagem Ubíqua se ela existir e aplique \`openpencil-wireframe-from-us\` para criar frames da história selecionada, cobrindo estados previstos nos critérios e registrando lacunas sem inventar requisitos.
+> Leia \`.pi/skills/openpencil-wireframe-from-us/SKILL.md\` e crie os frames para a US aprovada **[identificador real]**. /no_think
 
 ### Passo 2B — Auditar Protótipo contra os Critérios BDD (\`openpencil-bdd-visual-audit\`)
-> Leia \`AGENTS.md\`, identifique os caminhos exatos da User Story aprovada **[identificador real]** e do protótipo correspondente. Se houver mais de uma correspondência, pare e peça seleção. Aplique \`openpencil-bdd-visual-audit\` em modo somente leitura e liste evidências e lacunas sem inventar regras.
+> Leia \`.pi/skills/openpencil-bdd-visual-audit/SKILL.md\` e audite o protótipo da US aprovada **[identificador real]** em modo somente leitura. /no_think
 
 ### Passo 2C — Sincronizar Design Tokens (\`openpencil-design-tokens\`)
-> Leia \`AGENTS.md\` e aplique \`openpencil-design-tokens\` se \`docs/design/design-system.op\` existir e puder ser interpretado. Registre origem e conversões dos tokens; se estiver ausente, inválido ou ambíguo, informe a limitação e não invente valores.
+> Leia \`.pi/skills/openpencil-design-tokens/SKILL.md\` e extraia os tokens de \`docs/design/design-system.op\` para \`docs/design/DESIGN-TOKENS.md\`. /no_think
 
 ### Passo 2D — Converter Protótipo Aprovado em Frontend Limpo (\`openpencil-to-frontend\`)
-> Leia \`AGENTS.md\`, localize o protótipo aprovado da User Story **[identificador real]** pelo caminho exato. Consulte tokens e contratos somente se existirem e forem usados pela tela; siga a fonte de dados real observada, sem inventar API. Se houver mais de um protótipo correspondente, pare e peça seleção. Implemente somente o escopo aprovado e valide conforme \`AGENTS.md\`.
+> Leia \`.pi/skills/openpencil-to-frontend/SKILL.md\` e implemente o frontend aprovado da US **[identificador real]**. /no_think
 
 ---
 
 ## 3. Projeto Existente Sem Documentação (Engenharia Reversa)
 
-Execute **uma etapa por turno** para o modelo ler os arquivos reais sem estourar o contexto.
+Execute **uma etapa por turno**:
 
 ### Passo 3A — Etapa 1: Arquitetura Atual e Bounded Contexts
-> Leia \`AGENTS.md\` e aplique a skill \`reverse-engineering-rdd-ddd\`. Execute **apenas a Etapa 1**: inspecione pastas, dependências e pontos de entrada reais; registre módulos observados e candidatos a Bounded Contexts sem presumir que cada pasta seja um contexto; grave a fotografia no documento de arquitetura adotado, sem sobrescrever ADR existente e usando ID único quando necessário.
+> Leia \`.pi/skills/reverse-engineering-rdd-ddd/SKILL.md\` e execute APENAS a Etapa 1. /no_think
 
 ### Passo 3B — Etapa 2: Extração da Linguagem Ubíqua
-> Execute **apenas a Etapa 2** da skill \`reverse-engineering-rdd-ddd\`. Leia as entidades, modelos, enums e serviços reais do código e popule \`docs/domain/UBIQUITOUS-LANGUAGE.md\` com os termos vigentes e observações sobre termos técnicos misturados.
+> Leia \`.pi/skills/reverse-engineering-rdd-ddd/SKILL.md\` e execute APENAS a Etapa 2. /no_think
 
 ### Passo 3C — Etapa 3: Reconstrução das User Stories e BDD para o PO
-> Execute **apenas a Etapa 3** da skill \`reverse-engineering-rdd-ddd\`. Registre comportamentos observados em histórias de baseline explicitamente marcadas como **não aprovadas pelo PO**, diferencie fatos e inferências e gere cenários Gherkin que descrevam o comportamento atual. Registre a linha de base em \`docs/requirements/RELEASE-NOTES.md\`.
+> Leia \`.pi/skills/reverse-engineering-rdd-ddd/SKILL.md\` e execute APENAS a Etapa 3. /no_think
 
-### Passo 3D — Etapa 4: Auditoria DDD e Diagnóstico no \`STATUS.md\`
-> Finalize com a **Etapa 4** da skill \`reverse-engineering-rdd-ddd\`. Descreva a arquitetura existente com evidências, diferencie riscos confirmados de preferências e registre achados e opções em \`STATUS.md\`. Não trate ausência de DDD/Clean Architecture como defeito por si só.
+### Passo 3D — Etapa 4: Diagnóstico Arquitetural no \`STATUS.md\`
+> Leia \`.pi/skills/reverse-engineering-rdd-ddd/SKILL.md\` e execute APENAS a Etapa 4. /no_think
 
 ---
 
 ## 4. Transcrição de Reunião (Criar ou Alterar Histórias de Usuário)
 
-Salve a transcrição bruta em \`docs/meetings/AAAA-MM-DD-tema.md\` e execute este fluxo:
-
 ### Passo 4A — Triagem da Transcrição e Atualização das USs (\`meeting-transcript-rdd\`)
-> Leia \`AGENTS.md\` e processe a transcrição selecionada com \`meeting-transcript-rdd\` e \`rdd-requirements\`. Verifique se há baseline suficiente; se não, faça somente a etapa de engenharia reversa necessária. Cruze a transcrição com requisitos existentes, crie novas USs com IDs únicos e estado rascunho, e registre mudanças em USs aprovadas como propostas separadas. **Pare para aprovação do PO** antes de alterar histórias aprovadas ou propagar decisões ao domínio.
+> Leia \`.pi/skills/meeting-transcript-rdd/SKILL.md\` e processe \`docs/meetings/AAAA-MM-DD-tema.md\`. Crie rascunhos/propostas e pare para aprovação do PO. /no_think
 
 ### Passo 4B — Propagar Mudanças da Reunião para o Domínio (\`ddd-design-docs\`)
-> Propostas de requisitos aprovadas. Aplique \`ddd-design-docs\` somente aos documentos/decisões pertinentes à arquitetura adotada; não crie Aggregates ou contextos por padrão. **Pare e aguarde confirmação antes de implementar mudanças em contratos públicos ou limites arquiteturais.**
+> Propostas aprovadas. Leia \`.pi/skills/ddd-design-docs/SKILL.md\` e atualize os documentos de arquitetura pertinentes. /no_think
 
 ### Passo 4C — Implementar Alterações no Código (\`ddd-development\`)
-> Aprovado. Aplique \`ddd-development\` apenas às alterações definidas nas User Stories e no domínio. Atualize os testes para os cenários identificados, valide com build/testes disponíveis respeitando o limite de tentativas em \`AGENTS.md\` e registre resultados e bloqueios em \`STATUS.md\` e \`RELEASE-NOTES.md\`.
+> Aprovado. Leia \`.pi/skills/ddd-development/SKILL.md\` e implemente as alterações aprovadas, atualizando \`STATUS.md\` e \`docs/requirements/RELEASE-NOTES.md\`. /no_think
 
 ---
 
 ## 5. Documentação Escrita por Humanos (Validar e Migrar)
 
-Coloque os documentos antigos ou escritos pela equipe dentro de \`docs/legacy/\`:
+### Cenário 5A — Apenas Validar Integridade e Clareza (\`docs-audit-and-migration\`)
+> Leia \`.pi/skills/docs-audit-and-migration/SKILL.md\` e execute APENAS o Modo 1 (Auditoria) nos arquivos de \`docs/legacy/\`, gerando \`docs/requirements/AUDIT-REPORT.md\`. /no_think
 
-### Cenário 5A — Apenas Validar se a Documentação Humana Está Íntegra e Bem Escrita
-> Leia \`AGENTS.md\` e execute apenas o **Modo 1 (Auditoria)** da skill \`docs-audit-and-migration\` nos arquivos de \`docs/legacy/\`. Gere o relatório em \`docs/requirements/AUDIT-REPORT.md\` apontando links/referências quebradas, contradições, ambiguidades, vazamento técnico e conflitos com a Linguagem Ubíqua, listando perguntas para o autor sem inventar regras.
-
-### Cenário 5B — Validar e Já Converter para o Padrão RDD + DDD
-> Leia \`AGENTS.md\` e aplique \`docs-audit-and-migration\` aos documentos selecionados em \`docs/legacy/\`. Primeiro gere a auditoria em \`docs/requirements/AUDIT-REPORT.md\`; se autorizado migrar, crie requisitos rastreáveis em rascunho com IDs únicos e registre somente conceitos arquiteturais pertinentes ao projeto. Não sobrescreva histórias/ADRs aprovados nem trate ausência de bloqueios documentais como aprovação de negócio.
+### Cenário 5B — Validar e Converter para RDD + DDD (\`docs-audit-and-migration\`)
+> Leia \`.pi/skills/docs-audit-and-migration/SKILL.md\` e execute os Modos 1 e 2 nos documentos selecionados em \`docs/legacy/\`. /no_think
 
 ---
 
 ## 6. Qualidade, Bugs, Testes, Contratos, Refatoração e Segurança
 
 ### Varredura Profunda de Bugs Lógicos e Vulnerabilidades (\`bug-and-vulnerability-scanner\`)
-> Leia \`AGENTS.md\` e aplique \`bug-and-vulnerability-scanner\` aos diretórios reais de implementação e arquivos alterados no escopo (por exemplo, \`src/\`, \`main/\`, \`components/\`, \`lib/\` ou \`app/\`). Gere \`docs/requirements/BUG-SECURITY-REPORT.md\` com os achados por severidade e referências \`arquivo:linha\`.
+> Leia \`.pi/skills/bug-and-vulnerability-scanner/SKILL.md\`, inspecione os arquivos reais de código e gere \`docs/requirements/BUG-SECURITY-REPORT.md\`. /no_think
 
 ### Gerar Testes Automatizados a partir dos Critérios BDD (\`bdd-test-generator\`)
-> Leia \`AGENTS.md\` e aplique \`bdd-test-generator\` à User Story aprovada identificada pelo seu número exato. Apresente a classificação, teste associado e resultado de cada cenário; reporte cobertura de linhas/branches separadamente e só se medida pela ferramenta.
+> Leia \`.pi/skills/bdd-test-generator/SKILL.md\` e gere testes para a US aprovada **[identificador real]**. /no_think
 
 ### Revisar Diff / PR Antes do Commit (\`pr-architecture-reviewer\`)
-> Leia \`AGENTS.md\` e aplique \`pr-architecture-reviewer\` em modo somente leitura. Audite alterações staged, unstaged e arquivos não rastreados contra decisões arquiteturais explícitas e convenções observáveis, emitindo parecer com \`arquivo:linha\` sem exigir DDD/Clean Architecture se não forem adotados.
+> Leia \`.pi/skills/pr-architecture-reviewer/SKILL.md\` e audite as alterações atuais em modo somente leitura. /no_think
 
 ### Refatorar Dívida Técnica com Segurança (\`safe-refactoring-ddd\`)
-> Leia \`AGENTS.md\` e aplique \`safe-refactoring-ddd\` no módulo **[caminho do módulo legado]** somente após confirmar a arquitetura alvo. Crie testes de caracterização, faça apenas extrações justificadas por essa arquitetura sem quebrar comportamento ou contratos aprovados, valide cada etapa e atualize \`STATUS.md\`.
+> Leia \`.pi/skills/safe-refactoring-ddd/SKILL.md\` e refatore o módulo **[caminho real do módulo]** preservando comportamento e contratos. /no_think
 
 ### Sincronizar Contratos de API (\`api-contract-sync\`)
-> Leia \`AGENTS.md\` e aplique \`api-contract-sync\` à interface externa no escopo. Atualize a documentação de contrato pertinente com dados observados; compare com baseline verificável e, se ausente, marque compatibilidade como não verificável. Não crie catálogo de API quando não aplicável.
+> Leia \`.pi/skills/api-contract-sync/SKILL.md\` e sincronize a interface externa **[identificador real]** com \`docs/domain/API-CONTRACTS.md\`. /no_think
 
 ### Auditoria de Segurança OWASP & Configurações (\`security-owasp-audit\`)
-> Leia \`AGENTS.md\` e aplique \`security-owasp-audit\` ao repositório e ao escopo autorizado. Verifique segredos expostos, proteção dos arquivos sensíveis, validação nas fronteiras externas e autorização efetiva onde aplicáveis; liste achados sustentados por evidência com severidade e confiança.
+> Leia \`.pi/skills/security-owasp-audit/SKILL.md\` e audite configurações, segredos e código real em modo somente leitura. /no_think
 
 ---
 
 ## 7. Retomada Diária e Correção de Bugs
 
 ### Retomar Trabalho Após Fechar o Terminal ou Compactar Contexto
-> Leia \`AGENTS.md\`, \`STATUS.md\` e \`docs/domain/UBIQUITOUS-LANGUAGE.md\`. Resuma o que já está concluído e validado no disco e execute a próxima etapa pendente.
+> Leia \`STATUS.md\` e \`docs/domain/UBIQUITOUS-LANGUAGE.md\`, resuma o que está concluído no disco e execute a próxima etapa pendente. /no_think
 
 ### Correção de Bug Mantendo o Ciclo RDD + DDD
-> Leia \`AGENTS.md\`. Ocorreu o seguinte bug: **[descreva o comportamento incorreto]**. Baseie a investigação no comportamento descrito e nas evidências do código. Localize uma User Story existente pelo identificador exato; se não houver uma ou a regra de negócio estiver ambígua, pare e pergunte antes de criar ou alterar requisitos. Depois de confirmar o cenário, verifique se uma invariante documentada precisa ser reforçada e implemente a correção com teste de regressão. Siga o limite de tentativas definido em \`AGENTS.md\` e relate as validações não concluídas.
+> Investigue o bug: **[descreva o comportamento incorreto]**. Localize a US correspondente em \`docs/requirements/\`, corrija com teste de regressão conforme \`AGENTS.md\` e atualize \`STATUS.md\`. /no_think
 `
 );
 
@@ -1288,135 +1283,128 @@ writeUtf8(
 
 *[Versão em Português](TUTORIAL-PROMPTS.md)*
 
-This document provides standardized prompts to operate both the **4 Flow Orchestrators** and all **17 atomic skills** in the **RDD (Requirements · Documentation · Development)** pipeline combined with **DDD**, **Clean Architecture**, **Clean Code**, and **OpenPencil**.
-
-> **Good practice:** A clean session when switching phases can reduce irrelevant context, but it does not guarantee accuracy. Continue grounding claims in files, approved requirements, and observable results.
+All prompts below point directly to \`.pi/skills/<skill>/SKILL.md\` and end with \`/no_think\` for immediate execution without deliberation. Paginated reading (120 lines) and evidence rules are already embedded in every skill and \`AGENTS.md\`.
 
 ---
 
-## 0. Fast Mode — Flow Orchestrators (1 Command per Stage)
+## 0. Fast Mode — Flow Orchestrators
 
 ### 1. Plan Product, Transcripts, Legacy Docs & Backlog (\`plan-product-backlog\`)
-> Read \`AGENTS.md\` and run \`plan-product-backlog\` for: **[describe the feature or point to \`docs/meetings/\` / \`docs/legacy/\`]**.
+> Read \`.pi/skills/plan-product-backlog/SKILL.md\` and run for: **[describe the feature or point to \`docs/meetings/\` / \`docs/legacy/\`]**. /no_think
 
 ### 2. Design & Audit Screens in OpenPencil (\`design-ui-openpencil\`)
-> Read \`AGENTS.md\` and run \`design-ui-openpencil\` for the approved User Story **[real identifier]**.
+> Read \`.pi/skills/design-ui-openpencil/SKILL.md\` and run for approved User Story **[real identifier]**. /no_think
 
-### 3. Model DDD, Implement & Sync Contracts (\`build-domain-feature\`)
-> Read \`AGENTS.md\` and run \`build-domain-feature\` for the approved User Story **[real identifier]**.
+### 3. Model, Implement & Sync Contracts (\`build-domain-feature\`)
+> Read \`.pi/skills/build-domain-feature/SKILL.md\` and run for approved User Story **[real identifier]**. /no_think
 
-### 4. Verify existing BDD tests, bugs/vulnerabilities, architecture, and security (\`verify-quality-gate\`)
-> Read \`AGENTS.md\` and run \`verify-quality-gate\` for the approved User Story **[real identifier]**.
+### 4. Quality Gate, Bugs & Security (\`verify-quality-gate\`)
+> Read \`.pi/skills/verify-quality-gate/SKILL.md\` and run for approved User Story **[real identifier]**. /no_think
 
 ---
 
 ## 1. Greenfield Project (Starting from Scratch — Granular Step-by-Step)
 
 ### Step 1A — Phase [R]: Specify Requirements & BDD Criteria (\`rdd-requirements\`)
-> Read \`AGENTS.md\` and apply the \`rdd-requirements\` skill. I want to build the following feature: **[describe the feature in business language]**. Formalize the User Story, business rules, and BDD (Gherkin) scenarios in \`docs/requirements/\`, extract candidate terms for the Ubiquitous Language, and **stop for my review** before moving forward.
+> Read \`.pi/skills/rdd-requirements/SKILL.md\` and specify: **[describe the feature in business language]**. Write the US to \`docs/requirements/\`, extract terms to \`docs/domain/UBIQUITOUS-LANGUAGE.md\`, and stop for review. /no_think
 
 ### Step 1B — Phase [D1]: Model Domain, SDD & Contracts (\`ddd-design-docs\`)
-> Requirements approved. Apply \`ddd-design-docs\` according to the architecture actually adopted. Update only relevant documents and concepts; do not introduce DDD, layers, or artifacts without justification. If the change creates/changes a public contract or architectural boundary, **stop and ask for confirmation before coding**.
+> Requirements approved. Read \`.pi/skills/ddd-design-docs/SKILL.md\` and update only relevant architecture documents. Stop before coding if changing public contracts or boundaries. /no_think
 
-### Step 1C — Break Down Sprint into Technical Tasks (\`sprint-planner-scrum\`) *(Optional for large User Stories)*
-> Read \`AGENTS.md\` and apply \`sprint-planner-scrum\` to the approved User Stories in \`docs/requirements/\`. Generate the execution plan based on the project's actual boundaries and the dependency diagram in \`docs/SPRINT-PLAN.md\`.
+### Step 1C — Break Down Sprint into Technical Tasks (\`sprint-planner-scrum\`) *(Optional)*
+> Read \`.pi/skills/sprint-planner-scrum/SKILL.md\` and generate \`docs/SPRINT-PLAN.md\` for approved USs in \`docs/requirements/\`. /no_think
 
 ### Step 1D — Phase [D2]: Implement & Validate (\`ddd-development\`)
-*(Send in a clean session after approving the domain model)*
-> Read \`AGENTS.md\`, select the approved User Story by its exact identifier, and inspect the relevant domain files. Apply \`ddd-development\` without assuming requirements, signatures, or dependencies. Run available tests and validations within the retry limit in \`AGENTS.md\`; report commands, results, and blockers, then update \`STATUS.md\` and \`docs/requirements/RELEASE-NOTES.md\`.
+> Read \`.pi/skills/ddd-development/SKILL.md\` and implement approved US **[real identifier]**. Run available validations and update \`STATUS.md\` and \`docs/requirements/RELEASE-NOTES.md\`. /no_think
 
 ---
 
 ## 2. Visual Design & Prototyping with OpenPencil (\`docs/design/\`)
 
 ### Step 2A — Generate Wireframes from User Story (\`openpencil-wireframe-from-us\`)
-> Read \`AGENTS.md\`, list actual files in \`docs/requirements/\`, and open the exact path for the approved User Story **[real identifier]**. If there is no unique match, stop and ask which story to use. Read the Ubiquitous Language if it exists and apply \`openpencil-wireframe-from-us\` to create frames, covering specified states and recording gaps without inventing requirements.
+> Read \`.pi/skills/openpencil-wireframe-from-us/SKILL.md\` and create frames for approved US **[real identifier]**. /no_think
 
 ### Step 2B — Audit Prototype Against BDD Criteria (\`openpencil-bdd-visual-audit\`)
-> Read \`AGENTS.md\`, identify the exact paths for the approved User Story **[real identifier]** and matching prototype, and stop to ask if either has multiple matches. Apply \`openpencil-bdd-visual-audit\` in read-only mode; report evidence and gaps without inventing rules.
+> Read \`.pi/skills/openpencil-bdd-visual-audit/SKILL.md\` and audit the prototype for approved US **[real identifier]** in read-only mode. /no_think
 
 ### Step 2C — Sync Design Tokens (\`openpencil-design-tokens\`)
-> Read \`AGENTS.md\` and apply \`openpencil-design-tokens\` if \`docs/design/design-system.op\` exists and can be interpreted. Record token sources and conversions; if it is missing, invalid, or ambiguous, report the limitation and do not invent values.
+> Read \`.pi/skills/openpencil-design-tokens/SKILL.md\` and extract tokens from \`docs/design/design-system.op\` into \`docs/design/DESIGN-TOKENS.md\`. /no_think
 
 ### Step 2D — Convert Approved Prototype to Clean Frontend (\`openpencil-to-frontend\`)
-> Read \`AGENTS.md\`, locate the approved prototype for User Story **[real identifier]** by its exact path. Consult tokens/contracts only if they exist and are used by the screen; follow the observed real data source without inventing an API. If multiple prototypes match, stop and ask which to use. Implement only the approved scope and validate under \`AGENTS.md\`.
+> Read \`.pi/skills/openpencil-to-frontend/SKILL.md\` and implement the approved frontend for US **[real identifier]**. /no_think
 
 ---
 
 ## 3. Brownfield Project Without Documentation (Reverse Engineering)
 
-Run **one stage per turn** so the model reads real files without overflowing context.
+Run **one stage per turn**:
 
 ### Step 3A — Stage 1: Current Architecture & Bounded Contexts
-> Read \`AGENTS.md\` and apply the \`reverse-engineering-rdd-ddd\` skill. Execute **Stage 1 only**: inspect actual folders, dependencies, and entry points; record observed modules and Bounded Context candidates without assuming each folder is a context; write the snapshot to the adopted architecture document without overwriting an existing ADR, using a unique ID where needed.
+> Read \`.pi/skills/reverse-engineering-rdd-ddd/SKILL.md\` and execute Stage 1 ONLY. /no_think
 
 ### Step 3B — Stage 2: Ubiquitous Language Extraction
-> Execute **Stage 2 only** of the \`reverse-engineering-rdd-ddd\` skill. Read the real entities, models, enums, and services in the codebase and populate \`docs/domain/UBIQUITOUS-LANGUAGE.md\` with current business terms and notes on mixed technical naming.
+> Read \`.pi/skills/reverse-engineering-rdd-ddd/SKILL.md\` and execute Stage 2 ONLY. /no_think
 
 ### Step 3C — Stage 3: Reconstruct User Stories & BDD for the PO
-> Execute **Stage 3 only** of the \`reverse-engineering-rdd-ddd\` skill. Record observed behavior in baseline stories explicitly marked **not PO-approved**, distinguish facts from inferences, and write Gherkin scenarios describing current behavior. Record the baseline in \`docs/requirements/RELEASE-NOTES.md\`.
+> Read \`.pi/skills/reverse-engineering-rdd-ddd/SKILL.md\` and execute Stage 3 ONLY. /no_think
 
-### Step 3D — Stage 4: DDD Audit & Diagnosis in \`STATUS.md\`
-> Finish with **Stage 4** of the \`reverse-engineering-rdd-ddd\` skill. Describe the existing architecture using evidence, distinguish confirmed risks from preferences, and log findings and options in \`STATUS.md\`. Do not classify the absence of DDD/Clean Architecture as a defect by itself.
+### Step 3D — Stage 4: Architecture Diagnosis in \`STATUS.md\`
+> Read \`.pi/skills/reverse-engineering-rdd-ddd/SKILL.md\` and execute Stage 4 ONLY. /no_think
 
 ---
 
 ## 4. Meeting Transcript (Create or Update User Stories)
 
-Save the raw transcript in \`docs/meetings/YYYY-MM-DD-topic.md\` and follow this workflow:
-
 ### Step 4A — Transcript Triage & US Updates (\`meeting-transcript-rdd\`)
-> Read \`AGENTS.md\` and process the selected transcript with \`meeting-transcript-rdd\` and \`rdd-requirements\`. Check for a sufficient baseline; if missing, perform only the needed reverse-engineering stage. Cross-reference existing requirements, create new USs with unique IDs and draft status, and record proposed changes to approved USs separately. **Stop for PO approval** before changing approved stories or propagating decisions to the domain.
+> Read \`.pi/skills/meeting-transcript-rdd/SKILL.md\` and process \`docs/meetings/YYYY-MM-DD-topic.md\`. Create drafts/proposals and stop for PO approval. /no_think
 
 ### Step 4B — Propagate Meeting Changes to the Domain (\`ddd-design-docs\`)
-> Requirement proposals approved. Apply \`ddd-design-docs\` only to documents/decisions relevant to the adopted architecture; do not create Aggregates or contexts by default. **Stop and request confirmation before implementing changes to public contracts or architectural boundaries.**
+> Proposals approved. Read \`.pi/skills/ddd-design-docs/SKILL.md\` and update relevant architecture documents. /no_think
 
 ### Step 4C — Implement Code Changes (\`ddd-development\`)
-> Approved. Apply \`ddd-development\` only to changes defined in the User Stories and domain model. Update tests for the identified scenarios, run available build/tests within the retry limit in \`AGENTS.md\`, and record results and blockers in \`STATUS.md\` and \`RELEASE-NOTES.md\`.
+> Approved. Read \`.pi/skills/ddd-development/SKILL.md\` and implement approved changes, updating \`STATUS.md\` and \`docs/requirements/RELEASE-NOTES.md\`. /no_think
 
 ---
 
 ## 5. Human-Written Documentation (Validate & Migrate)
 
-Place legacy or team-written documents inside \`docs/legacy/\`:
+### Scenario 5A — Validate Integrity & Clarity Only (\`docs-audit-and-migration\`)
+> Read \`.pi/skills/docs-audit-and-migration/SKILL.md\` and execute Mode 1 (Audit) ONLY on \`docs/legacy/\`, generating \`docs/requirements/AUDIT-REPORT.md\`. /no_think
 
-### Scenario 5A — Validate Only (Integrity & Writing Quality Audit)
-> Read \`AGENTS.md\` and execute **Mode 1 (Audit) only** of the \`docs-audit-and-migration\` skill on the files in \`docs/legacy/\`. Generate the report at \`docs/requirements/AUDIT-REPORT.md\` highlighting broken links/references, contradictions, ambiguities, technical leakage, and Ubiquitous Language conflicts, listing questions for the author without inventing rules.
-
-### Scenario 5B — Validate & Migrate to RDD + DDD Standard
-> Read \`AGENTS.md\` and apply \`docs-audit-and-migration\` to selected documents in \`docs/legacy/\`. First generate the audit report at \`docs/requirements/AUDIT-REPORT.md\`; if migration is authorized, create traceable draft requirements with unused IDs and record only architecture relevant to the project. Do not overwrite approved stories/ADRs or treat the absence of documentary blockers as business approval.
+### Scenario 5B — Validate & Convert to RDD + DDD (\`docs-audit-and-migration\`)
+> Read \`.pi/skills/docs-audit-and-migration/SKILL.md\` and execute Modes 1 and 2 on selected documents in \`docs/legacy/\`. /no_think
 
 ---
 
 ## 6. Quality, Bugs, Testing, Contracts, Refactoring & Security
 
 ### Deep Bug & Vulnerability Scan (\`bug-and-vulnerability-scanner\`)
-> Read \`AGENTS.md\` and apply \`bug-and-vulnerability-scanner\` to the actual implementation directories and changed files in scope (for example \`src/\`, \`main/\`, \`components/\`, \`lib/\`, or \`app/\`). Generate \`docs/requirements/BUG-SECURITY-REPORT.md\` with findings by severity and \`file:line\` references.
+> Read \`.pi/skills/bug-and-vulnerability-scanner/SKILL.md\`, inspect actual source files, and generate \`docs/requirements/BUG-SECURITY-REPORT.md\`. /no_think
 
 ### Generate Automated Tests from BDD Criteria (\`bdd-test-generator\`)
-> Read \`AGENTS.md\` and apply \`bdd-test-generator\` to the approved User Story identified by its exact number. List each scenario's classification, associated test, and observed result; report line/branch coverage separately and only when measured by a tool.
+> Read \`.pi/skills/bdd-test-generator/SKILL.md\` and generate tests for approved US **[real identifier]**. /no_think
 
 ### Review Diff / PR Before Commit (\`pr-architecture-reviewer\`)
-> Read \`AGENTS.md\` and apply \`pr-architecture-reviewer\` in read-only mode. Audit staged, unstaged, and untracked changes against explicit architecture decisions and observed conventions; report \`file:line\` evidence without requiring DDD/Clean Architecture when not adopted.
+> Read \`.pi/skills/pr-architecture-reviewer/SKILL.md\` and audit current changes in read-only mode. /no_think
 
 ### Safely Refactor Technical Debt (\`safe-refactoring-ddd\`)
-> Read \`AGENTS.md\` and apply \`safe-refactoring-ddd\` to module **[legacy module path]** only after confirming the target architecture. Add characterization tests, make only architecture-justified extractions without breaking behavior or approved contracts, validate each step, and update \`STATUS.md\`.
+> Read \`.pi/skills/safe-refactoring-ddd/SKILL.md\` and refactor module **[real module path]** preserving behavior and contracts. /no_think
 
 ### Sync API Contracts (\`api-contract-sync\`)
-> Read \`AGENTS.md\` and apply \`api-contract-sync\` to the external interface in scope. Update relevant contract documentation from observed data and compare against a verifiable baseline; if none exists, mark compatibility as unverifiable. Do not create an API catalog when not applicable.
+> Read \`.pi/skills/api-contract-sync/SKILL.md\` and sync external interface **[real identifier]** with \`docs/domain/API-CONTRACTS.md\`. /no_think
 
 ### OWASP Security & Hardening Audit (\`security-owasp-audit\`)
-> Read \`AGENTS.md\` and apply \`security-owasp-audit\` to the authorized repository scope. Check exposed secrets, protections for sensitive files, validation at external boundaries, and effective authorization where applicable; list evidence-backed findings with severity and confidence.
+> Read \`.pi/skills/security-owasp-audit/SKILL.md\` and audit configurations, secrets, and real source files in read-only mode. /no_think
 
 ---
 
 ## 7. Daily Resumption & Bug Fixes
 
 ### Resume Work After Closing Terminal or Context Compaction
-> Read \`AGENTS.md\`, \`STATUS.md\`, and \`docs/domain/UBIQUITOUS-LANGUAGE.md\`. Summarize what is already completed and validated on disk and execute the next pending step.
+> Read \`STATUS.md\` and \`docs/domain/UBIQUITOUS-LANGUAGE.md\`, summarize completed disk artifacts, and execute the next pending step. /no_think
 
 ### Bug Fix Following the RDD + DDD Loop
-> Read \`AGENTS.md\`. The following bug occurred: **[describe the incorrect behavior]**. Ground the investigation in the described behavior and code evidence. Locate an existing User Story by its exact identifier; if none exists or the business rule is ambiguous, stop and ask before creating or changing requirements. After confirming the scenario, check whether a documented invariant needs reinforcement and implement the fix with a regression test. Follow the retry limit in \`AGENTS.md\` and report validations that remain incomplete.
+> Investigate bug: **[describe incorrect behavior]**. Locate the matching US in \`docs/requirements/\`, fix with a regression test under \`AGENTS.md\`, and update \`STATUS.md\`. /no_think
 `
 );
 
